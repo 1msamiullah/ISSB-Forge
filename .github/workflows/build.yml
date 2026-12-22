@@ -31,10 +31,129 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      - name: Add Native Screenshot Saver Plugin
+        run: |
+          cat << 'EOF' > android/app/src/main/java/com/issbprep/app/ScreenshotSaverPlugin.java
+          package com.issbprep.app;
+
+          import android.content.ContentResolver;
+          import android.content.ContentValues;
+          import android.media.MediaScannerConnection;
+          import android.net.Uri;
+          import android.os.Build;
+          import android.os.Environment;
+          import android.provider.MediaStore;
+          import android.util.Base64;
+
+          import com.getcapacitor.JSObject;
+          import com.getcapacitor.Plugin;
+          import com.getcapacitor.PluginCall;
+          import com.getcapacitor.PluginMethod;
+          import com.getcapacitor.annotation.CapacitorPlugin;
+
+          import java.io.File;
+          import java.io.FileOutputStream;
+          import java.io.OutputStream;
+          import java.text.SimpleDateFormat;
+          import java.util.Date;
+          import java.util.Locale;
+
+          @CapacitorPlugin(name = "ScreenshotSaver")
+          public class ScreenshotSaverPlugin extends Plugin {
+
+              @PluginMethod
+              public void saveImage(PluginCall call) {
+                  String base64Data = call.getString("data");
+                  if (base64Data == null || base64Data.isEmpty()) {
+                      call.reject("No image data provided");
+                      return;
+                  }
+
+                  try {
+                      byte[] imageBytes = Base64.decode(base64Data, Base64.DEFAULT);
+                      String stamp = new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(new Date());
+                      String fileName = "Screenshot_" + stamp + ".png";
+
+                      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                          ContentResolver resolver = getContext().getContentResolver();
+                          ContentValues values = new ContentValues();
+                          values.put(MediaStore.Images.Media.DISPLAY_NAME, fileName);
+                          values.put(MediaStore.Images.Media.MIME_TYPE, "image/png");
+                          values.put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Screenshots");
+                          values.put(MediaStore.Images.Media.IS_PENDING, 1);
+
+                          Uri uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values);
+                          if (uri == null) {
+                              call.reject("Failed to create MediaStore entry");
+                              return;
+                          }
+
+                          try (OutputStream out = resolver.openOutputStream(uri)) {
+                              if (out == null) {
+                                  resolver.delete(uri, null, null);
+                                  call.reject("Failed to open output stream");
+                                  return;
+                              }
+                              out.write(imageBytes);
+                              out.flush();
+                          }
+
+                          values.clear();
+                          values.put(MediaStore.Images.Media.IS_PENDING, 0);
+                          resolver.update(uri, values, null, null);
+
+                          JSObject ret = new JSObject();
+                          ret.put("uri", uri.toString());
+                          ret.put("fileName", fileName);
+                          call.resolve(ret);
+                      } else {
+                          File dir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "Screenshots");
+                          if (!dir.exists() && !dir.mkdirs()) {
+                              call.reject("Failed to create Screenshots directory");
+                              return;
+                          }
+                          File file = new File(dir, fileName);
+                          try (FileOutputStream fos = new FileOutputStream(file)) {
+                              fos.write(imageBytes);
+                              fos.flush();
+                          }
+                          MediaScannerConnection.scanFile(
+                              getContext(),
+                              new String[]{file.getAbsolutePath()},
+                              new String[]{"image/png"},
+                              null
+                          );
+                          JSObject ret = new JSObject();
+                          ret.put("uri", Uri.fromFile(file).toString());
+                          ret.put("fileName", fileName);
+                          call.resolve(ret);
+                      }
+                  } catch (Exception e) {
+                      call.reject("Save failed: " + e.getMessage());
+                  }
+              }
+          }
+          EOF
+
+          cat << 'EOF' > android/app/src/main/java/com/issbprep/app/MainActivity.java
+          package com.issbprep.app;
+
+          import android.os.Bundle;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  registerPlugin(ScreenshotSaverPlugin.class);
+                  super.onCreate(savedInstanceState);
+              }
+          }
+          EOF
+
       - name: Set App Version
         run: |
           sed -i 's/versionName ".*"/versionName "1.2.9"/' android/app/build.gradle
-          sed -i 's/versionCode [0-9]*/versionCode 2/' android/app/build.gradle
+          sed -i 's/versionCode [0-9]*/versionCode 4/' android/app/build.gradle
 
       - name: Generate App Icon
         run: |
