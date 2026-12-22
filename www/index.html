@@ -4268,6 +4268,19 @@ function flashTatSave(btn, text, ok) {
   btn._t = setTimeout(() => btn.classList.remove('show', 'fail'), 1800);
 }
 
+function tatBlobToBase64(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      const res = String(reader.result || '');
+      const idx = res.indexOf(',');
+      resolve(idx >= 0 ? res.slice(idx + 1) : res);
+    };
+    reader.onerror = () => reject(new Error('base64'));
+    reader.readAsDataURL(blob);
+  });
+}
+
 async function saveTatImage(btn) {
   const img = document.getElementById('tatImage');
   if (!img.complete || !img.naturalWidth) { flashTatSave(btn, 'Not ready', false); return; }
@@ -4275,6 +4288,7 @@ async function saveTatImage(btn) {
   const src = img.currentSrc || img.src;
   const rawName = decodeURIComponent((src.split('?')[0].split('/').pop() || 'tat-picture').replace(/\.[^.]+$/, ''));
   const filename = `${rawName}.png`;
+  const isNative = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   const isWebView = /; wv\)/i.test(navigator.userAgent) || location.protocol === 'file:';
 
   let imgBlob = null;
@@ -4282,7 +4296,53 @@ async function saveTatImage(btn) {
   if (!imgBlob) { try { imgBlob = await tatLoadBlobViaXHR(src); } catch (e) {} }
   if (!imgBlob) { try { const r = await fetch(src); if (r.ok) imgBlob = await r.blob(); } catch (e) {} }
 
-  if (imgBlob && navigator.clipboard && window.ClipboardItem && window.isSecureContext) {
+  // 1) Capacitor Native APK: save directly to Pictures/Screenshots (Gallery + Gboard Clipboard)
+  if (isNative && imgBlob && window.Capacitor.Plugins) {
+    const { ScreenshotSaver, Filesystem, Share } = window.Capacitor.Plugins;
+    if (ScreenshotSaver) {
+      try {
+        const base64Data = await tatBlobToBase64(imgBlob);
+        await ScreenshotSaver.saveImage({ data: base64Data });
+        flashTatSave(btn, 'Saved ✓', true);
+        return;
+      } catch (e) {}
+    }
+    if (Filesystem && Share) {
+      try {
+        const base64Data = await tatBlobToBase64(imgBlob);
+        const saved = await Filesystem.writeFile({
+          path: filename,
+          data: base64Data,
+          directory: 'CACHE'
+        });
+        await Share.share({
+          title: rawName,
+          url: saved.uri,
+          dialogTitle: 'Save or Share Picture'
+        });
+        flashTatSave(btn, 'Ready ✓', true);
+        return;
+      } catch (e) {
+        if (e && String(e.message || e).toLowerCase().includes('cancel')) return;
+      }
+    }
+    if (Filesystem) {
+      try {
+        const base64Data = await tatBlobToBase64(imgBlob);
+        await Filesystem.writeFile({
+          path: `Download/${filename}`,
+          data: base64Data,
+          directory: 'EXTERNAL_STORAGE',
+          recursive: true
+        });
+        flashTatSave(btn, 'Saved ✓', true);
+        return;
+      } catch (e) {}
+    }
+  }
+
+  // 2) Normal Browser (desktop/mobile Chrome): Clipboard copy works properly here
+  if (!isNative && imgBlob && navigator.clipboard && window.ClipboardItem && window.isSecureContext) {
     try {
       const clipBlob = imgBlob.type === 'image/png' ? imgBlob : await tatImageToPngBlob(img).catch(() => imgBlob);
       await navigator.clipboard.write([new ClipboardItem({ [clipBlob.type || 'image/png']: clipBlob })]);
@@ -4291,6 +4351,7 @@ async function saveTatImage(btn) {
     } catch (e) {}
   }
 
+  // 3) Web Share API fallback
   if (imgBlob && navigator.share && navigator.canShare) {
     try {
       const ext = (imgBlob.type || '').includes('jpeg') ? 'jpg' : 'png';
@@ -4305,6 +4366,7 @@ async function saveTatImage(btn) {
     }
   }
 
+  // 4) Download fallback
   if (imgBlob) {
     try {
       tatDownloadBlob(imgBlob, filename, isWebView);
@@ -4313,7 +4375,32 @@ async function saveTatImage(btn) {
     } catch (e) {}
   }
 
-  flashTatSave(btn, 'APK blocked', false);
+  flashTatSave(btn, 'Failed', false);
+}
+
+// Capacitor Android Hardware Back Button Fix
+if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
+  window.Capacitor.Plugins.App.addListener('backButton', () => {
+    const readyModal = document.getElementById('readyModal');
+    if (readyModal && readyModal.classList.contains('open')) {
+      stopActiveTimers();
+      return;
+    }
+    const summaryModal = document.getElementById('summaryModal');
+    if (summaryModal && summaryModal.classList.contains('open')) {
+      summaryModal.classList.remove('open');
+      return;
+    }
+    if (menuOpen) {
+      closeMenu();
+      return;
+    }
+    if (currentView !== 'home' || historyDepth > 0) {
+      goBack();
+    } else {
+      window.Capacitor.Plugins.App.exitApp();
+    }
+  });
 }
 
 // Init
