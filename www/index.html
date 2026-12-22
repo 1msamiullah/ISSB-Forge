@@ -1,1 +1,4328 @@
-Haha
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="preload" href="ISSB_Forge_Content_Bank.js" as="script">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ISSB Prep — WAT, SCT, Pointer & Topic Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap"></noscript>
+<style>
+  :root {
+    --bg: #07090b;
+    --surface: #0f1318;
+    --surface-2: #161c24;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.15);
+    --text: #f3f6f9;
+    --muted: #8b98a5;
+    --accent: #34d399;
+    --accent-dark: #059669;
+    --accent-glow: rgba(52, 211, 153, 0.18);
+    --accent-text: #041c13;
+    --secondary: #38bdf8;
+    --purple: #a78bfa;
+    --pink: #f472b6;
+    --orange: #fb923c;
+    --indigo: #818cf8;
+    --warn: #fbbf24;
+    --danger: #f87171;
+    --radius-pill: 999px;
+    --radius-card: 24px;
+    --radius-sm: 14px;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-urdu: 'Noto Naskh Arabic', 'Tahoma', 'Arial', sans-serif;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button, .module-tile, .menu-item, .icon-btn, .seg-btn { touch-action: manipulation; }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.5;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle at 50% -10%, rgba(52, 211, 153, 0.14), transparent 48%),
+      radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.07), transparent 40%);
+    transform: translateZ(0);
+  }
+
+  .container {
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 16px 18px 90px;
+  }
+
+  /* Floating Pill Navbar */
+  .navbar {
+    position: sticky;
+    top: 12px;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(15, 19, 24, 0.95);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    padding: 7px 8px 7px 14px;
+    margin-bottom: 24px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    transition: border-color 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out), background 0.28s var(--ease-out);
+  }
+
+  .navbar.scrolled {
+    background: rgba(12, 16, 20, 0.98);
+    border-color: rgba(52, 211, 153, 0.28);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), 0 0 20px rgba(52, 211, 153, 0.08);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--text);
+    transition: transform 0.2s var(--ease-out);
+  }
+
+  .brand:active { transform: scale(0.95); }
+
+  .brand-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #102a22, #0b161b);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    transition: transform 0.35s var(--ease-out), box-shadow 0.3s var(--ease-out);
+  }
+
+  @media (hover: hover) {
+  .brand:hover .brand-icon{
+    transform: rotate(18deg) scale(1.06);
+    box-shadow: 0 0 14px rgba(52, 211, 153, 0.3);
+  }
+  }
+
+  .brand-name {
+    font-weight: 800;
+    font-size: 1.02rem;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .icon-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: transform 0.18s var(--ease-out), border-color 0.2s, background 0.2s;
+  }
+
+  .icon-btn:active { transform: scale(0.92); }
+  @media (hover: hover) {
+  .icon-btn:hover{ border-color: var(--border-strong); }
+  }
+
+  .pill-cta {
+    background: var(--accent);
+    color: var(--accent-text);
+    border: none;
+    border-radius: var(--radius-pill);
+    padding: 9px 16px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.18s var(--ease-out), filter 0.2s, box-shadow 0.25s;
+  }
+
+  .pill-cta:active { transform: scale(0.95); }
+  @media (hover: hover) {
+  .pill-cta:hover{ filter: brightness(1.06); box-shadow: 0 0 16px rgba(52, 211, 153, 0.28); }
+  }
+
+  /* Slide-down Menu Drawer */
+  .menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    z-index: 90;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.16s var(--ease-out), visibility 0s linear 0.16s;
+  }
+
+  .menu-overlay.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+
+  .menu-drawer {
+    position: fixed;
+    top: 74px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-16px) scale(0.97);
+    width: calc(100% - 36px);
+    max-width: 504px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-card);
+    padding: 12px;
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.16s var(--ease-out), transform 0.18s var(--ease-out), visibility 0s linear 0.18s;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
+  }
+
+  .menu-drawer.open {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+
+  .menu-item {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    padding: 13px 14px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s, transform 0.18s var(--ease-out);
+  }
+
+  .menu-item:hover, .menu-item.active {
+    background: var(--surface-2);
+  }
+
+  .menu-item:active {
+    transform: scale(0.98);
+  }
+
+  .menu-item .left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .menu-badge {
+    font-size: 0.72rem;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    background: rgba(52, 211, 153, 0.14);
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* Views & Entrance Animations */
+  .view {
+    display: none;
+  }
+
+  .view.active {
+    display: block;
+    animation: viewFade 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+
+  @keyframes viewFade {
+    from { opacity: 0; transform: translate3d(0, 8px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+
+  /* Status Pill */
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    padding: 5px 14px 5px 6px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 20px;
+    max-width: 100%;
+  }
+
+  .status-tag {
+    background: var(--accent);
+    color: var(--accent-text);
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: var(--radius-pill);
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+
+  /* Hero */
+  .hero-title {
+    font-size: 2.65rem;
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    margin-bottom: 16px;
+  }
+
+  .hero-title .accent {
+    color: var(--accent);
+    display: block;
+  }
+
+  .hero-desc {
+    color: var(--muted);
+    font-size: 0.98rem;
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+
+  /* Hero Action Buttons */
+  .btn-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-bottom: 18px;
+  }
+
+  .btn-primary {
+    width: 100%;
+    background: var(--accent);
+    color: var(--accent-text);
+    border: none;
+    border-radius: var(--radius-pill);
+    padding: 15px 20px;
+    font-size: 0.98rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: transform 0.2s var(--ease-out), filter 0.2s, box-shadow 0.25s;
+  }
+
+  @media (hover: hover) {
+  .btn-primary:hover{ filter: brightness(1.05); box-shadow: 0 8px 24px rgba(52, 211, 153, 0.22); }
+  }
+  .btn-primary:active { transform: scale(0.97); }
+  .btn-primary .sub-meta { font-weight: 600; opacity: 0.72; font-size: 0.85rem; }
+
+  .btn-secondary {
+    width: 100%;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    padding: 14px 20px;
+    font-size: 0.96rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: transform 0.2s var(--ease-out), background 0.2s, border-color 0.2s;
+  }
+
+  .btn-secondary:active { transform: scale(0.97); }
+  @media (hover: hover) {
+  .btn-secondary:hover{ background: var(--surface-2); border-color: rgba(255, 255, 255, 0.24); }
+  }
+
+  .meta-line {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  /* Showcase Cards */
+  .showcase-card {
+    background: linear-gradient(180deg, #10211c 0%, #0d1216 55%, #0a0d11 100%);
+    border: 1px solid rgba(52, 211, 153, 0.22);
+    border-radius: 28px;
+    padding: 20px;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+  }
+
+  .showcase-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .module-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .module-tile {
+    background: rgba(15, 19, 24, 0.82);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    transition: transform 0.22s var(--ease-out), border-color 0.22s, background 0.22s;
+  }
+
+  @media (hover: hover) {
+  .module-tile:hover{
+    border-color: rgba(52, 211, 153, 0.45);
+    background: rgba(22, 28, 36, 0.92);
+    transform: translateY(-2px);
+  }
+  }
+
+  .module-tile:active { transform: scale(0.98); }
+
+  .tile-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .tile-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    transition: transform 0.25s var(--ease-out);
+  }
+
+  @media (hover: hover) {
+  .module-tile:hover .tile-icon{
+    transform: scale(1.07);
+  }
+  }
+
+  .tile-icon.wat { background: rgba(52, 211, 153, 0.14); color: var(--accent); }
+  .tile-icon.sct { background: rgba(56, 189, 248, 0.14); color: var(--secondary); }
+  .tile-icon.ptr { background: rgba(244, 114, 182, 0.14); color: var(--pink); }
+  .tile-icon.topic { background: rgba(251, 146, 60, 0.14); color: var(--orange); }
+  .tile-icon.srt { background: rgba(129, 140, 248, 0.14); color: var(--indigo); }
+  .tile-icon.combine { background: rgba(167, 139, 250, 0.14); color: var(--purple); }
+
+  /* TAT (Picture Story) */
+  .tile-icon.tat { background: rgba(34, 211, 238, 0.14); color: #22d3ee; }
+  .gh-seg.tat { background: #22d3ee; }
+
+  .tat-frame {
+    position: relative;
+    background: #05080b;
+    border: 1px solid var(--border-strong);
+    border-radius: 20px;
+    padding: 8px;
+    margin-bottom: 14px;
+    box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.1), 0 10px 28px rgba(0, 0, 0, 0.45);
+  }
+
+  .tat-frame img {
+    display: block;
+    width: 100%;
+    max-height: 46vh;
+    object-fit: contain;
+    border-radius: 14px;
+    background: #000;
+  }
+
+  .tat-error {
+    display: none;
+    padding: 46px 14px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.84rem;
+    line-height: 1.55;
+  }
+
+  .tat-phase {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 8px;
+  }
+
+  .tat-phase-tag {
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: rgba(34, 211, 238, 0.12);
+    color: #22d3ee;
+    border: 1px solid rgba(34, 211, 238, 0.35);
+  }
+
+  .tat-phase-tag.write {
+    background: rgba(244, 114, 182, 0.12);
+    color: var(--pink);
+    border-color: rgba(244, 114, 182, 0.35);
+  }
+
+  .tat-hint {
+    text-align: center;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .tile-icon.prog { background: rgba(251, 191, 36, 0.14); color: var(--warn); }
+
+  .tile-title {
+    font-size: 1.02rem;
+    font-weight: 800;
+    margin-bottom: 2px;
+  }
+
+  .tile-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* Bottom Pill Dock inside Showcase */
+  .mini-dock {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: #0a0d10;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    padding: 5px;
+    gap: 4px;
+  }
+
+  .dock-btn {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    padding: 9px 6px;
+    border-radius: var(--radius-pill);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background 0.2s, color 0.2s, transform 0.18s var(--ease-out);
+  }
+
+  .dock-btn:active { transform: scale(0.95); }
+
+  .dock-btn.active {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+
+  /* Section Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 20px;
+    margin-bottom: 16px;
+    transition: border-color 0.25s;
+    contain: layout style;
+  }
+
+  .view-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+
+  .back-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: var(--radius-pill);
+    padding: 8px 14px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.18s var(--ease-out), background 0.2s;
+  }
+
+  .back-btn:active { transform: scale(0.94); }
+  @media (hover: hover) {
+  .back-btn:hover{ background: var(--surface-2); }
+  }
+
+  .section-title {
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+
+  .section-sub {
+    font-size: 0.86rem;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+
+  /* Controls */
+  .setting-group {
+    margin-bottom: 20px;
+  }
+
+  .setting-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .setting-val {
+    color: var(--accent);
+    background: rgba(52, 211, 153, 0.12);
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    font-size: 0.82rem;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    appearance: none;
+    height: 7px;
+    border-radius: 99px;
+    background: var(--surface-2);
+    outline: none;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    border: 3px solid #07090b;
+    box-shadow: 0 0 12px rgba(52, 211, 153, 0.5);
+    transition: transform 0.15s var(--ease-out);
+  }
+
+  input[type="range"]::-webkit-slider-thumb:active {
+    transform: scale(1.18);
+  }
+
+  .seg-control {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: #090c0f;
+    padding: 5px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+  }
+
+  .seg-btn {
+    padding: 11px;
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.22s var(--ease-out), color 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out);
+  }
+
+  .seg-btn.active {
+    background: var(--surface-2);
+    color: var(--text);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Last Round & Pool Info Banner */
+  .pool-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    font-size: 0.82rem;
+    margin-bottom: 18px;
+    gap: 10px;
+  }
+
+  .last-round-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(251, 191, 36, 0.16);
+    color: var(--warn);
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    position: relative;
+  }
+
+  .last-round-pill::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 0 14px 2px rgba(251, 191, 36, 0.22);
+    pointer-events: none;
+    opacity: 0.55;
+  }
+
+  /* WAT Active Screen */
+  .wat-stage {
+    background: linear-gradient(180deg, #0d1614 0%, #0b0f14 100%);
+    border: 1px solid var(--border-strong);
+    border-radius: 28px;
+    padding: 22px 18px 24px;
+    text-align: center;
+  }
+
+  .wat-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+
+  .wat-progress-track {
+    width: 100%;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+
+  .wat-progress-fill {
+    height: 100%;
+    background: var(--accent);
+    width: 100%;
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform 0.35s var(--ease-out);
+  }
+
+  .circle-wrap {
+    position: relative;
+    width: 248px;
+    height: 248px;
+    margin: 0 auto 24px;
+    display: grid;
+    place-items: center;
+  }
+
+  .circle-wrap::before {
+    content: "";
+    position: absolute;
+    inset: 13px;
+    border-radius: 50%;
+    box-shadow: 0 0 12px rgba(52, 211, 153, 0.2), inset 0 0 12px rgba(52, 211, 153, 0.1);
+    pointer-events: none;
+  }
+
+  .circle-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+
+  .circle-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.08);
+    stroke-width: 8;
+  }
+
+  .circle-fg {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 8;
+    stroke-linecap: round;
+    transition: stroke 0.25s;
+  }
+
+  .wat-word-box {
+    position: relative;
+    z-index: 2;
+    padding: 0 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .wat-word {
+    font-size: 1.95rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    word-break: break-word;
+    line-height: 1.15;
+    animation: popWord 0.1s ease-out;
+  }
+
+  @keyframes popWord {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .wat-sec {
+    margin-top: 10px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: rgba(52, 211, 153, 0.12);
+    padding: 3px 12px;
+    border-radius: var(--radius-pill);
+  }
+
+  .copy-btn {
+    border-color: rgba(52, 211, 153, 0.35);
+    color: var(--accent);
+    font-size: 0.9rem;
+    padding: 12px 20px;
+  }
+
+  .copy-btn.done {
+    background: rgba(52, 211, 153, 0.12);
+    border-color: rgba(52, 211, 153, 0.6);
+  }
+
+  .wat-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  /* Pointer Story & Topic Active Stage */
+  .prompt-stage {
+    background: linear-gradient(180deg, #13111c 0%, #0b0f14 100%);
+    border: 1px solid var(--border-strong);
+    border-radius: 28px;
+    padding: 22px 18px 24px;
+    text-align: center;
+  }
+
+  .prompt-stage.topic-theme {
+    background: linear-gradient(180deg, #1a140e 0%, #0b0f14 100%);
+  }
+
+  .prompt-stage.srt-theme {
+    background: linear-gradient(180deg, #121526 0%, #0b0f14 100%);
+  }
+
+  .prompt-timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    padding: 8px 20px;
+    margin-bottom: 22px;
+  }
+
+  .prompt-clock {
+    font-size: 1.85rem;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+    transition: color 0.25s;
+  }
+
+  .prompt-clock.warn { color: var(--danger); }
+
+  .prompt-card-box {
+    background: rgba(15, 19, 24, 0.88);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px;
+    padding: 22px 16px;
+    margin-bottom: 20px;
+    min-height: 130px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .prompt-kicker {
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 10px;
+  }
+
+  .prompt-kicker.topic-kicker {
+    color: var(--orange);
+  }
+
+  .prompt-kicker.srt-kicker {
+    color: var(--indigo);
+  }
+
+  .prompt-text {
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.55;
+    color: #ffffff;
+    overflow-wrap: anywhere;
+    animation: popWord 0.1s ease-out;
+  }
+
+  .prompt-text.urdu {
+    direction: rtl;
+    font-family: var(--font-urdu);
+    font-size: 1.3rem;
+    line-height: 1.9;
+    font-weight: 700;
+  }
+
+  .prompt-hint {
+    margin-top: 12px;
+    font-size: 0.74rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .srt-card-box {
+    padding: 20px 14px;
+    min-height: 124px;
+  }
+
+  .prompt-text.srt-text {
+    font-size: 0.93rem;
+    font-weight: 500;
+    line-height: 1.62;
+    letter-spacing: -0.005em;
+    color: #eef2f6;
+    text-align: left;
+    width: 100%;
+  }
+
+  /* SCT Active Screen */
+  .sct-sticky-header {
+    position: sticky;
+    top: 66px;
+    z-index: 30;
+    background: rgba(15, 19, 24, 0.98);
+    border: 1px solid var(--border-strong);
+    border-radius: 18px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  }
+
+  .sct-timer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .sct-clock {
+    font-size: 1.45rem;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+    transition: color 0.25s;
+  }
+
+  .sct-clock.warn { color: var(--danger); }
+  .sct-clock.paused { color: var(--muted); }
+
+  .pill-ghost {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    justify-content: center;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    transition: transform 0.18s var(--ease-out), background 0.2s;
+  }
+
+  .pill-ghost:active { transform: scale(0.95); }
+  .pill-ghost { flex: none; }
+  .sct-timer-row .last-round-pill { white-space: nowrap; flex: none; }
+
+  .sct-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 18px;
+  }
+
+  .sct-row {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: baseline;
+    gap: 11px;
+    font-size: 0.98rem;
+    line-height: 1.45;
+  }
+
+  .sct-num {
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 0.84rem;
+    min-width: 24px;
+    flex-shrink: 0;
+  }
+
+  .sct-row.urdu {
+    direction: rtl;
+    text-align: right;
+    font-family: var(--font-urdu);
+    font-size: 1.02rem;
+    line-height: 1.6;
+    padding: 7px 14px;
+  }
+
+  .sct-row.urdu .sct-num {
+    font-family: var(--font-sans);
+    text-align: left;
+  }
+
+  /* GitHub-Style Progress Section */
+  .gh-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .gh-stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 14px 16px;
+    transition: transform 0.2s var(--ease-out), border-color 0.2s;
+    contain: layout style;
+  }
+
+  @media (hover: hover) {
+  .gh-stat:hover{
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+  }
+  }
+
+  .gh-stat-label {
+    font-size: 0.76rem;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .gh-stat-val {
+    font-size: 1.55rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+
+  .gh-bar-wrap {
+    width: 100%;
+    height: 11px;
+    background: var(--surface-2);
+    border-radius: 99px;
+    overflow: hidden;
+    display: flex;
+    gap: 2px;
+    margin: 12px 0 14px;
+  }
+
+  .gh-seg { height: 100%; transition: width 0.3s var(--ease-out); }
+  .gh-seg.wat { background: #34d399; }
+  .gh-seg.sct-en { background: #38bdf8; }
+  .gh-seg.sct-ur { background: #a78bfa; }
+  .gh-seg.ptr { background: #f472b6; }
+  .gh-seg.topic { background: #fb923c; }
+  .gh-seg.srt { background: #818cf8; }
+
+  .gh-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    font-size: 0.78rem;
+  }
+
+  .gh-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+  }
+
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* GitHub Contribution Heatmap */
+  .heatmap-scroll {
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+
+  .heatmap-grid {
+    display: grid;
+    grid-template-rows: repeat(7, 13px);
+    grid-auto-flow: column;
+    grid-auto-columns: 13px;
+    gap: 4px;
+    width: max-content;
+    contain: layout style;
+  }
+
+  .hm-cell {
+    width: 13px;
+    height: 13px;
+    border-radius: 3px;
+    background: #161b22;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+  }
+
+  @media (hover: hover) {
+  .hm-cell { transition: transform 0.15s var(--ease-out); }
+  .hm-cell:hover{ transform: scale(1.25); }
+  }
+  .hm-l1 { background: #0e4429; }
+  .hm-l2 { background: #006d32; }
+  .hm-l3 { background: #26a641; }
+  .hm-l4 { background: #39d353; }
+
+  .hm-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+
+  .hm-scale {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* Pool Progress Bars */
+  .pool-item {
+    margin-bottom: 14px;
+  }
+
+  .pool-item:last-child { margin-bottom: 0; }
+
+  .pool-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    margin-bottom: 6px;
+  }
+
+  .mini-track {
+    width: 100%;
+    height: 7px;
+    background: var(--surface-2);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .mini-fill {
+    height: 100%;
+    border-radius: 99px;
+    transition: width 0.3s var(--ease-out);
+  }
+
+  /* History List */
+  .history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.84rem;
+  }
+
+  .history-item:last-child { border-bottom: none; }
+
+  .history-more {
+    margin-top: 12px;
+    padding: 11px 18px;
+    font-size: 0.86rem;
+    color: var(--accent);
+    border-color: rgba(52, 211, 153, 0.35);
+  }
+
+  /* Floating Scroll-to-Top Button */
+  .scroll-top-btn {
+    position: fixed;
+    right: 18px;
+    bottom: 22px;
+    z-index: 60;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(15, 19, 24, 0.92);
+    border: 1px solid rgba(52, 211, 153, 0.4);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(16px) scale(0.85);
+    pointer-events: none;
+    transition: opacity 0.16s var(--ease-out), transform 0.18s var(--ease-out), background 0.2s, visibility 0s linear 0.18s;
+  }
+
+  .scroll-top-btn.visible {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  .scroll-top-btn:active {
+    transform: scale(0.9);
+  }
+
+  /* Ready Overlay & Summary Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 7, 9, 0.92);
+    z-index: 120;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.16s var(--ease-out), visibility 0s linear 0.16s;
+  }
+
+  .modal-backdrop.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+
+  .modal-box {
+    width: 100%;
+    max-width: 390px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 26px;
+    padding: 26px 22px;
+    text-align: center;
+    transform: scale(0.92) translateY(12px);
+    transition: transform 0.28s var(--ease-out);
+  }
+
+  .modal-backdrop.open .modal-box {
+    transform: scale(1) translateY(0);
+  }
+
+  .countdown-big {
+    font-size: 4.5rem;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+    margin: 14px 0;
+    animation: popWord 0.1s ease-out;
+  }
+
+  .danger-link {
+    background: rgba(248, 113, 113, 0.1);
+    color: var(--danger);
+    border: 1px solid rgba(248, 113, 113, 0.25);
+    border-radius: var(--radius-pill);
+    padding: 9px 15px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.18s var(--ease-out), background 0.2s;
+  }
+
+  .danger-link:active { transform: scale(0.94); }
+
+  .small-btn {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    padding: 6px 12px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s var(--ease-out);
+  }
+
+  .small-btn:active { transform: scale(0.94); }
+
+  /* ===== HOME TEST TILES — glow cards matching the site theme ===== */
+  .module-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .module-tile.t-wat { --tc: 52, 211, 153; }
+  .module-tile.t-sct { --tc: 56, 189, 248; }
+  .module-tile.t-tat { --tc: 34, 211, 238; }
+  .module-tile.t-ptr { --tc: 244, 114, 182; }
+  .module-tile.t-srt { --tc: 129, 140, 248; }
+  .module-tile.t-topic { --tc: 251, 146, 60; }
+  .module-tile.t-combine { --tc: 167, 139, 250; }
+  .module-tile.t-prog { --tc: 251, 191, 36; }
+
+  .module-tile {
+    --tc: 52, 211, 153;
+    position: relative;
+    overflow: hidden;
+    min-height: 72px;
+    padding: 12px 14px 12px 18px;
+    gap: 10px;
+    border-radius: 18px;
+    border: 1px solid rgba(var(--tc), 0.24);
+    background: linear-gradient(100deg, rgba(var(--tc), 0.13) 0%, rgba(14, 18, 23, 0.92) 52%);
+    contain: layout style;
+  }
+
+  .module-tile::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 16px;
+    bottom: 16px;
+    width: 3px;
+    border-radius: 0 4px 4px 0;
+    background: rgb(var(--tc));
+    box-shadow: 0 0 12px rgba(var(--tc), 0.65);
+  }
+
+  .module-tile .tile-left {
+    flex: 1;
+    min-width: 0;
+    gap: 12px;
+  }
+
+  .module-tile .tile-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    color: rgb(var(--tc));
+    background: rgba(var(--tc), 0.16);
+    border: 1px solid rgba(var(--tc), 0.32);
+    box-shadow: inset 0 0 14px rgba(var(--tc), 0.14);
+  }
+
+  .module-tile .tile-title {
+    font-size: 0.95rem;
+    line-height: 1.25;
+  }
+
+  .module-tile .tile-sub {
+    font-size: 0.72rem;
+    line-height: 1.35;
+    margin-top: 3px;
+  }
+
+  .module-tile > svg {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    stroke: rgb(var(--tc));
+    opacity: 0.8;
+  }
+
+
+  /* ===== Mini dock: horizontally scrollable (all tests) ===== */
+  .mini-dock {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .mini-dock::-webkit-scrollbar { display: none; }
+
+  .mini-dock .dock-btn {
+    flex: 0 0 calc((100% - 12px) / 3.3);
+    scroll-snap-align: start;
+    white-space: nowrap;
+  }
+
+  /* Small copy button (Pointer / SRT) */
+  .wat-top-bar.has-copy { flex-wrap: wrap; row-gap: 6px; }
+
+  .top-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+  }
+
+  .mini-copy {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    background: rgba(52, 211, 153, 0.08);
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .mini-copy:active { transform: scale(0.9); }
+  .mini-copy.done { background: rgba(52, 211, 153, 0.22); border-color: rgba(52, 211, 153, 0.7); }
+  .mini-copy.fail { color: var(--danger); border-color: rgba(248, 113, 113, 0.5); }
+
+  .tat-save {
+    height: 30px;
+    min-width: 30px;
+    padding: 0;
+    gap: 5px;
+    border-radius: 999px;
+    border: 1px solid rgba(34, 211, 238, 0.4);
+    background: rgba(34, 211, 238, 0.1);
+    color: #22d3ee;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .tat-save:active { transform: scale(0.9); }
+  .tat-save .lbl { display: none; }
+  .tat-save.show { padding: 0 9px; }
+  .tat-save.show .lbl { display: inline; }
+  .tat-save.fail { color: var(--danger); border-color: rgba(248, 113, 113, 0.55); }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Floating Pill Navbar -->
+  <nav class="navbar" id="mainNavbar">
+    <div class="brand" onclick="handleBrandClick()">
+      <div class="brand-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <span class="brand-name">ISSB Forge</span>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn" id="soundToggleBtn" onclick="toggleSound()" title="Toggle Sound">
+        <svg id="soundIconOn" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        <svg id="soundIconOff" style="display:none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+      </button>
+      
+      <button class="pill-cta" onclick="navigate('progress')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Progress
+      </button>
+      <button class="icon-btn" onclick="toggleMenu()" aria-label="Menu">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Slide-down Menu -->
+  <div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
+  <div class="menu-drawer" id="menuDrawer">
+    <button class="menu-item" onclick="menuNavigate('home')">
+      <span class="left">🏠 Home</span>
+      <span class="menu-badge">Main</span>
+    </button>
+    <button class="menu-item" onclick="menuNavigate('wat-setup')">
+      <span class="left">⚡ WAT Practice</span>
+      <span class="menu-badge" id="menuWatRem">0 left</span>
+    </button>
+    <button class="menu-item" onclick="menuNavigate('sct-setup')">
+      <span class="left">📝 SCT Practice</span>
+      <span class="menu-badge" id="menuSctRem">0 left</span>
+    </button>
+    <button class="menu-item" onclick="menuNavigate('tat-setup')">
+      <span class="left">🖼️ Picture Story (TAT)</span>
+      <span class="menu-badge" id="menuTatRem">0 left</span>
+    </button>
+    <button class="menu-item" onclick="menuNavigate('pointer-setup')">
+      <span class="left">✍️ Pointer Story</span>
+      <span class="menu-badge" id="menuPtrRem">0 left</span>
+    </button>
+    <button class="menu-item" onclick="menuNavigate('srt-setup')">
+      <span class="left">🧭 Situation Reaction</span>
+      <span class="menu-badge" id="menuSrtRem">0 left</span>
+    </button>
+    <button class="menu-item" onclick="menuNavigate('progress')">
+      <span class="left">📊 Progress & Heatmap</span>
+      <span class="menu-badge" id="menuTotalTests">0 tests</span>
+    </button>
+  </div>
+
+  <!-- ================= HOME VIEW ================= -->
+  <section id="view-home" class="view active">
+    <div class="status-pill stagger-1">
+      <span class="status-tag">ISSB Psych</span>
+      <span id="homePoolStatus">Non-repeating ISSB Practice Engine</span>
+    </div>
+
+    <h1 class="hero-title stagger-2">
+      Think fast.
+      <span class="accent">Write sharp.</span>
+    </h1>
+
+    <p class="hero-desc stagger-2">
+      Real exam-paced ISSB psychological test trainer built for pen-and-paper practice. Zero distractions, circular WAT timers, bilingual SCT sheets, Pointer Stories, and Topic speaking drills.
+    </p>
+
+    <div class="btn-stack stagger-3">
+      <button class="btn-primary" onclick="navigate('wat-setup')">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Start WAT Practice <span class="sub-meta" id="heroWatCount"></span>
+      </button>
+      <button class="btn-secondary" onclick="navigate('sct-setup')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        Start SCT Practice (Eng / اردو)
+      </button>
+    </div>
+
+    <div class="meta-line stagger-3">Created with Love ❤️ by 𝗦𝗮𝗺𝗶 𝗨𝗹𝗹𝗮𝗵, If You find any issue text me on WhatsApp: +923312904002</div>
+
+    <!-- Showcase Card -->
+    <div class="showcase-card stagger-4">
+      <div class="showcase-top">
+        <span>Training Modules</span>
+        <span id="homeStreakText">0 day streak</span>
+      </div>
+
+      <div class="module-grid">
+        <div class="module-tile t-wat" onclick="navigate('wat-setup')">
+          <div class="tile-left">
+            <div class="tile-icon wat">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <div>
+              <div class="tile-title">Word Association</div>
+              <div class="tile-sub" id="cardWatSub">10–15s circular timer · 20–50 words</div>
+            </div>
+          </div>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8b98a5" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+
+        <div class="module-tile t-sct" onclick="navigate('sct-setup')">
+          <div class="tile-left">
+            <div class="tile-icon sct">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+            <div>
+              <div class="tile-title">Sentence Completion</div>
+              <div class="tile-sub" id="cardSctSub">3–5 min · English & Urdu · 20–25 items</div>
+            </div>
+          </div>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8b98a5" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+
+        <div class="module-tile t-tat" onclick="navigate('tat-setup')">
+          <div class="tile-left">
+            <div class="tile-icon tat">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <div>
+              <div class="tile-title">Picture Story (TAT)</div>
+              <div class="tile-sub" id="cardTatSub">30s picture · 3–6 min story · 62 pictures</div>
+            </div>
+          </div>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8b98a5" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+
+        <div class="module-tile t-ptr" onclick="navigate('pointer-setup')">
+          <div class="tile-left">
+            <div class="tile-icon ptr">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+            </div>
+            <div>
+              <div class="tile-title">Pointer Story</div>
+              <div class="tile-sub" id="cardPtrSub">2–5 min · 2–5 stories · 100 lines</div>
+            </div>
+          </div>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8b98a5" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+
+        <div class="module-tile t-srt" onclick="navigate('srt-setup')">
+          <div class="tile-left">
+            <div class="tile-icon srt">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            </div>
+            <div>
+              <div class="tile-title">Situation Reaction</div>
+              <div class="tile-sub" id="cardSrtSub">1–3 min · 1–5 situations · 100 scenarios</div>
+            </div>
+          </div>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8b98a5" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+
+        <div class="module-tile t-topic" onclick="navigate('topic-setup')">
+          <div class="tile-left">
+            <div class="tile-icon topic">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            </div>
+            <div>
+              <div class="tile-title">Topic Test (Lecturette)</div>
+              <div class="tile-sub" id="cardTopicSub">3–5 min · English & Urdu · 100 topics</div>
+            </div>
+          </div>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8b98a5" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+
+        <!-- YAHAN APNA LINK ADD KARO (href ke andar) -->
+        <a class="module-tile t-combine" href="https://www.examitics.com/issb-1" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+          <div class="tile-left">
+            <div class="tile-icon combine">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </div>
+            <div>
+              <div class="tile-title">Combine Tests</div>
+              <div class="tile-sub">All tests in one place · External link</div>
+            </div>
+          </div>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8b98a5" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+
+        <div class="module-tile t-prog" onclick="navigate('progress')">
+          <div class="tile-left">
+            <div class="tile-icon prog">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <div>
+              <div class="tile-title">Progress & Analytics</div>
+              <div class="tile-sub" id="cardProgSub">Heatmap, coverage & test history</div>
+            </div>
+          </div>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8b98a5" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </div>
+
+      <div class="mini-dock">
+        <button class="dock-btn active" onclick="handleBrandClick()">Home</button>
+        <button class="dock-btn" onclick="navigate('wat-setup')">WAT</button>
+        <button class="dock-btn" onclick="navigate('sct-setup')">SCT</button>
+        <button class="dock-btn" onclick="navigate('tat-setup')">TAT</button>
+        <button class="dock-btn" onclick="navigate('pointer-setup')">Pointer</button>
+        <button class="dock-btn" onclick="navigate('srt-setup')">SRT</button>
+        <button class="dock-btn" onclick="navigate('topic-setup')">Topic</button>
+        <button class="dock-btn" onclick="navigate('progress')">Progress</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WAT SETUP VIEW ================= -->
+  <section id="view-wat-setup" class="view">
+    <div class="view-header">
+      <button class="back-btn" onclick="goBack()">← Back</button>
+      <span id="watLastRoundSetup" class="last-round-pill" style="display:none">🔥 Last Round</span>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">WAT Settings</h2>
+      <p class="section-sub">Paper aur pen ready rakho. Har word ke baad beep aayegi.</p>
+
+      <div class="pool-banner">
+        <span id="watPoolInfo">Remaining: 0 / 0 words</span>
+        <button class="small-btn" id="watResetBtn" style="display:none" onclick="resetPool('wat')">Reset Pool</button>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">
+          <span>Time per Word</span>
+          <span class="setting-val"><span id="watTimeVal">10</span> sec</span>
+        </div>
+        <input type="range" id="watTimeRange" min="10" max="15" step="1" value="10" oninput="updateWatSetupUI()">
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">
+          <span>Number of Words</span>
+          <span class="setting-val"><span id="watCountVal">30</span> words</span>
+        </div>
+        <input type="range" id="watCountRange" min="20" max="50" step="1" value="30" oninput="updateWatSetupUI()">
+      </div>
+
+      <button class="btn-primary" id="watStartBtn" onclick="prepareWatTest()">
+        Start WAT Test
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= WAT ACTIVE VIEW ================= -->
+  <section id="view-wat-active" class="view">
+    <div class="wat-stage">
+      <div class="wat-top-bar">
+        <span id="watCounterText">Word 1 / 30</span>
+        <span id="watLastRoundActive" class="last-round-pill" style="display:none">Last Round</span>
+      </div>
+
+      <div class="wat-progress-track">
+        <div class="wat-progress-fill" id="watProgressBar"></div>
+      </div>
+
+      <div class="circle-wrap">
+        <svg class="circle-svg" viewBox="0 0 220 220">
+          <circle class="circle-bg" cx="110" cy="110" r="98"></circle>
+          <circle class="circle-fg" id="watCircle" cx="110" cy="110" r="98" stroke-dasharray="615.75" stroke-dashoffset="0"></circle>
+        </svg>
+        <div class="wat-word-box">
+          <div class="wat-word" id="watWordDisplay">COURAGE</div>
+          <div class="wat-sec" id="watSecDisplay">10s</div>
+        </div>
+      </div>
+
+      <div class="wat-controls">
+        <button class="btn-secondary" id="watPauseBtn" onclick="toggleWatPause()">Pause</button>
+        <button class="btn-secondary" style="border-color:rgba(248,113,113,0.35);color:var(--danger)" onclick="endWatTest(false)">End Test</button>
+      </div>
+      <button class="btn-secondary copy-btn" style="margin-top:10px" onclick="copyWatWords(this)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="3"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span class="copy-label">Copy All Words</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= SCT SETUP VIEW ================= -->
+  <section id="view-sct-setup" class="view">
+    <div class="view-header">
+      <button class="back-btn" onclick="goBack()">← Back</button>
+      <span id="sctLastRoundSetup" class="last-round-pill" style="display:none">🔥 Last Round</span>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">SCT Settings</h2>
+      <p class="section-sub">Language aur time select karo. Sentences screen par compact list mein aayenge.</p>
+
+      <div class="setting-group">
+        <div class="setting-label"><span>Language</span></div>
+        <div class="seg-control">
+          <button class="seg-btn active" id="langEnBtn" onclick="setSctLang('en')">English</button>
+          <button class="seg-btn" id="langUrBtn" onclick="setSctLang('ur')">اردو (Urdu)</button>
+        </div>
+      </div>
+
+      <div class="pool-banner">
+        <span id="sctPoolInfo">Remaining: 0 / 0 sentences</span>
+        <button class="small-btn" id="sctResetBtn" style="display:none" onclick="resetPool(sctLang === 'en' ? 'sct_en' : 'sct_ur')">Reset Pool</button>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">
+          <span>Test Duration</span>
+          <span class="setting-val"><span id="sctTimeVal">4</span> min</span>
+        </div>
+        <input type="range" id="sctTimeRange" min="3" max="6" step="1" value="4" oninput="updateSctSetupUI()">
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">
+          <span>Number of Sentences</span>
+          <span class="setting-val"><span id="sctCountVal">25</span> items</span>
+        </div>
+        <input type="range" id="sctCountRange" min="20" max="25" step="1" value="25" oninput="updateSctSetupUI()">
+      </div>
+
+      <button class="btn-primary" id="sctStartBtn" onclick="prepareSctTest()">
+        Start SCT Test
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= SCT ACTIVE VIEW ================= -->
+  <section id="view-sct-active" class="view">
+    <div class="sct-sticky-header">
+      <div class="sct-timer-row">
+        <div>
+          <div style="font-size:0.74rem;color:var(--muted);font-weight:700" id="sctActiveMeta">SCT · ENGLISH · 25 ITEMS</div>
+          <div class="sct-clock" id="sctClockDisplay">04:00</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span id="sctLastRoundActive" class="last-round-pill" style="display:none">Last Round</span>
+          <button class="pill-ghost" id="sctPauseBtn" onclick="toggleSctPause()" aria-label="Pause"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.3"/><rect x="14" y="5" width="4" height="14" rx="1.3"/></svg></button>
+          <button class="pill-cta" onclick="finishSctTest(true)">Done</button>
+        </div>
+      </div>
+      <div class="wat-progress-track" style="margin-bottom:0">
+        <div class="wat-progress-fill" id="sctProgressBar" style="transform:scaleX(1)"></div>
+      </div>
+    </div>
+
+    <div class="sct-list" id="sctListContainer"></div>
+
+    <button class="btn-secondary copy-btn" style="margin-bottom:10px" onclick="copySctSentences(this)">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="3"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      <span class="copy-label">Copy All Sentences</span>
+    </button>
+
+    <button class="btn-secondary" style="border-color:rgba(248,113,113,0.35);color:var(--danger)" onclick="finishSctTest(false)">Cancel Test</button>
+  </section>
+
+  <!-- ================= POINTER STORY SETUP VIEW ================= -->
+  <section id="view-pointer-setup" class="view">
+    <div class="view-header">
+      <button class="back-btn" onclick="goBack()">← Back</button>
+      <span id="ptrLastRoundSetup" class="last-round-pill" style="display:none">🔥 Last Round</span>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Pointer Story Settings</h2>
+      <p class="section-sub">Paper aur pen ready rakho. Har starting line par positive aur practical story likho.</p>
+
+      <div class="pool-banner">
+        <span id="ptrPoolInfo">Remaining: 0 / 0 stories</span>
+        <button class="small-btn" id="ptrResetBtn" style="display:none" onclick="resetPool('pointer')">Reset Pool</button>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">
+          <span>Time per Story</span>
+          <span class="setting-val"><span id="ptrTimeVal">3</span> min</span>
+        </div>
+        <input type="range" id="ptrTimeRange" min="2" max="5" step="1" value="3" oninput="updatePtrSetupUI()">
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">
+          <span>Number of Stories</span>
+          <span class="setting-val"><span id="ptrCountVal">2</span> stories</span>
+        </div>
+        <input type="range" id="ptrCountRange" min="2" max="5" step="1" value="2" oninput="updatePtrSetupUI()">
+      </div>
+
+      <button class="btn-primary" id="ptrStartBtn" onclick="preparePtrTest()">
+        Start Pointer Story
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= POINTER STORY ACTIVE VIEW ================= -->
+  <section id="view-pointer-active" class="view">
+    <div class="prompt-stage">
+      <div class="wat-top-bar has-copy">
+        <span id="ptrCounterText">Story 1 / 2</span>
+        <div class="top-bar-right">
+          <span id="ptrLastRoundActive" class="last-round-pill" style="display:none">Last Round</span>
+          <button class="mini-copy" onclick="copyQueueItems(this, 'ptr')" aria-label="Copy all stories" title="Copy all stories"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="3"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+        </div>
+      </div>
+
+      <div class="wat-progress-track">
+        <div class="wat-progress-fill" id="ptrProgressBar" style="background:var(--pink)"></div>
+      </div>
+
+      <div class="prompt-timer-pill">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--pink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span class="prompt-clock" id="ptrClockDisplay">03:00</span>
+      </div>
+
+      <div class="prompt-card-box">
+        <div class="prompt-kicker">Starting Line</div>
+        <div class="prompt-text" id="ptrLineDisplay">Their relations were good but suddenly...</div>
+        <div class="prompt-hint">Complete this story on paper before timer ends</div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <button class="btn-primary" id="ptrNextBtn" onclick="nextPtrStory(true)">Next Story →</button>
+        <div class="wat-controls">
+          <button class="btn-secondary" id="ptrPauseBtn" onclick="togglePtrPause()">Pause</button>
+          <button class="btn-secondary" style="border-color:rgba(248,113,113,0.35);color:var(--danger)" onclick="endPtrTest(false)">End Test</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAT (PICTURE STORY) SETUP VIEW ================= -->
+  <section id="view-tat-setup" class="view">
+    <div class="view-header">
+      <button class="back-btn" onclick="goBack()">← Back</button>
+      <span id="tatLastRoundSetup" class="last-round-pill" style="display:none">🔥 Last Round</span>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Picture Story (TAT) Settings</h2>
+      <p class="section-sub">Pehle 30 second picture dhyan se dekho, phir paper par positive aur practical story likho. Picture story likhte waqt bhi samne rahegi.</p>
+
+      <div class="pool-banner">
+        <span id="tatPoolInfo">Remaining: 0 / 0 pictures</span>
+        <button class="small-btn" id="tatResetBtn" style="display:none" onclick="resetPool('tat')">Reset Pool</button>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">
+          <span>Story Writing Time</span>
+          <span class="setting-val"><span id="tatTimeVal">4</span> min</span>
+        </div>
+        <input type="range" id="tatTimeRange" min="3" max="6" step="1" value="4" oninput="updateTatSetupUI()">
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">
+          <span>Number of Pictures</span>
+          <span class="setting-val"><span id="tatCountVal">2</span> pictures</span>
+        </div>
+        <input type="range" id="tatCountRange" min="1" max="5" step="1" value="2" oninput="updateTatSetupUI()">
+      </div>
+
+      <button class="btn-primary" id="tatStartBtn" onclick="prepareTatTest()">
+        Start Picture Story
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= TAT (PICTURE STORY) ACTIVE VIEW ================= -->
+  <section id="view-tat-active" class="view">
+    <div class="prompt-stage">
+      <div class="wat-top-bar has-copy">
+        <span id="tatCounterText">Picture 1 / 2</span>
+        <div class="top-bar-right">
+          <span id="tatLastRoundActive" class="last-round-pill" style="display:none">Last Round</span>
+          <button class="tat-save" id="tatSaveBtn" onclick="saveTatImage(this)" aria-label="Copy or save picture" title="Copy / Save picture"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span class="lbl"></span></button>
+        </div>
+      </div>
+
+      <div class="wat-progress-track">
+        <div class="wat-progress-fill" id="tatProgressBar" style="background:#22d3ee"></div>
+      </div>
+
+      <div class="tat-phase"><span class="tat-phase-tag" id="tatPhaseTag">👁 Observe Picture</span></div>
+
+      <div class="prompt-timer-pill">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span class="prompt-clock" id="tatClockDisplay">00:30</span>
+      </div>
+
+      <div class="tat-frame">
+        <img id="tatImage" alt="TAT picture" decoding="async">
+        <div class="tat-error" id="tatImageError"></div>
+      </div>
+
+      <div class="tat-hint" id="tatHint">Picture dhyan se dekho: kaun hai, kya ho raha hai, mahaul kaisa hai.</div>
+
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <button class="btn-primary" id="tatMainBtn" onclick="tatMainAction()">Start Writing Now ✍️</button>
+        <div class="wat-controls">
+          <button class="btn-secondary" id="tatPauseBtn" onclick="toggleTatPause()">Pause</button>
+          <button class="btn-secondary" style="border-color:rgba(248,113,113,0.35);color:var(--danger)" onclick="endTatTest(false)">End Test</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TOPIC TEST SETUP VIEW ================= -->
+  <section id="view-topic-setup" class="view">
+    <div class="view-header">
+      <button class="back-btn" onclick="goBack()">← Back</button>
+      <span id="topicLastRoundSetup" class="last-round-pill" style="display:none">🔥 Last Round</span>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Topic Test Settings</h2>
+      <p class="section-sub">Language aur duration select karo. Har topic par 3–5 minutes confident ho kar bolo.</p>
+
+      <div class="setting-group">
+        <div class="setting-label"><span>Language</span></div>
+        <div class="seg-control">
+          <button class="seg-btn active" id="topicLangEnBtn" onclick="setTopicLang('en')">English</button>
+          <button class="seg-btn" id="topicLangUrBtn" onclick="setTopicLang('ur')">اردو (Urdu)</button>
+        </div>
+      </div>
+
+      <div class="pool-banner">
+        <span id="topicPoolInfo">Remaining: 0 / 0 topics</span>
+        <button class="small-btn" id="topicResetBtn" style="display:none" onclick="resetPool(topicLang === 'en' ? 'topic_en' : 'topic_ur')">Reset Pool</button>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">
+          <span>Time per Topic</span>
+          <span class="setting-val"><span id="topicTimeVal">3</span> min</span>
+        </div>
+        <input type="range" id="topicTimeRange" min="3" max="5" step="1" value="3" oninput="updateTopicSetupUI()">
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">
+          <span>Number of Topics</span>
+          <span class="setting-val"><span id="topicCountVal">1</span> topic(s)</span>
+        </div>
+        <input type="range" id="topicCountRange" min="1" max="5" step="1" value="1" oninput="updateTopicSetupUI()">
+      </div>
+
+      <button class="btn-primary" id="topicStartBtn" onclick="prepareTopicTest()">
+        Start Topic Test
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= TOPIC TEST ACTIVE VIEW ================= -->
+  <section id="view-topic-active" class="view">
+    <div class="prompt-stage topic-theme">
+      <div class="wat-top-bar">
+        <span id="topicCounterText">Topic 1 / 1</span>
+        <span id="topicLastRoundActive" class="last-round-pill" style="display:none">Last Round</span>
+      </div>
+
+      <div class="wat-progress-track">
+        <div class="wat-progress-fill" id="topicProgressBar" style="background:var(--orange)"></div>
+      </div>
+
+      <div class="prompt-timer-pill">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+        <span class="prompt-clock" id="topicClockDisplay">03:00</span>
+      </div>
+
+      <div class="prompt-card-box">
+        <div class="prompt-kicker topic-kicker" id="topicActiveKicker">Speak on Topic · English</div>
+        <div class="prompt-text" id="topicTitleDisplay">Role of Youth in Nation Building</div>
+        <div class="prompt-hint">Structure: Intro → Key Points → Solution / Conclusion</div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <button class="btn-primary" id="topicNextBtn" onclick="nextTopicItem(true)">Finish Topic ✓</button>
+        <div class="wat-controls">
+          <button class="btn-secondary" id="topicPauseBtn" onclick="toggleTopicPause()">Pause</button>
+          <button class="btn-secondary" style="border-color:rgba(248,113,113,0.35);color:var(--danger)" onclick="endTopicTest(false)">End Test</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SITUATION REACTION SETUP VIEW ================= -->
+  <section id="view-srt-setup" class="view">
+    <div class="view-header">
+      <button class="back-btn" onclick="goBack()">← Back</button>
+      <span id="srtLastRoundSetup" class="last-round-pill" style="display:none">🔥 Last Round</span>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Situation Reaction Settings</h2>
+      <p class="section-sub">Paper aur pen ready rakho. Har situation ka practical, bold aur realistic reaction likho.</p>
+
+      <div class="pool-banner">
+        <span id="srtPoolInfo">Remaining: 0 / 0 situations</span>
+        <button class="small-btn" id="srtResetBtn" style="display:none" onclick="resetPool('srt')">Reset Pool</button>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">
+          <span>Time per Situation</span>
+          <span class="setting-val"><span id="srtTimeVal">2</span> min</span>
+        </div>
+        <input type="range" id="srtTimeRange" min="1" max="3" step="1" value="2" oninput="updateSrtSetupUI()">
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">
+          <span>Number of Situations</span>
+          <span class="setting-val"><span id="srtCountVal">3</span> situation(s)</span>
+        </div>
+        <input type="range" id="srtCountRange" min="1" max="5" step="1" value="3" oninput="updateSrtSetupUI()">
+      </div>
+
+      <button class="btn-primary" id="srtStartBtn" onclick="prepareSrtTest()">
+        Start Situation Reaction
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= SITUATION REACTION ACTIVE VIEW ================= -->
+  <section id="view-srt-active" class="view">
+    <div class="prompt-stage srt-theme">
+      <div class="wat-top-bar has-copy">
+        <span id="srtCounterText">Situation 1 / 3</span>
+        <div class="top-bar-right">
+          <span id="srtLastRoundActive" class="last-round-pill" style="display:none">Last Round</span>
+          <button class="mini-copy" onclick="copyQueueItems(this, 'srt')" aria-label="Copy all situations" title="Copy all situations"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="3"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+        </div>
+      </div>
+
+      <div class="wat-progress-track">
+        <div class="wat-progress-fill" id="srtProgressBar" style="background:var(--indigo)"></div>
+      </div>
+
+      <div class="prompt-timer-pill">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--indigo)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        <span class="prompt-clock" id="srtClockDisplay">02:00</span>
+      </div>
+
+      <div class="prompt-card-box srt-card-box">
+        <div class="prompt-kicker srt-kicker">Situation</div>
+        <div class="prompt-text srt-text" id="srtSituationDisplay">You are travelling by train and suddenly the train stops in the middle of a jungle at night. You would...</div>
+        <div class="prompt-hint">Write your immediate, practical action on paper</div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <button class="btn-primary" id="srtNextBtn" onclick="nextSrtItem(true)">Next Situation →</button>
+        <div class="wat-controls">
+          <button class="btn-secondary" id="srtPauseBtn" onclick="toggleSrtPause()">Pause</button>
+          <button class="btn-secondary" style="border-color:rgba(248,113,113,0.35);color:var(--danger)" onclick="endSrtTest(false)">End Test</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROGRESS VIEW ================= -->
+  <section id="view-progress" class="view">
+    <div class="view-header">
+      <button class="back-btn" onclick="goBack()">← Back</button>
+      <button class="danger-link" onclick="clearAllProgress()">Reset All</button>
+    </div>
+
+    <div class="gh-stats-grid">
+      <div class="gh-stat">
+        <div class="gh-stat-label">Tests Completed</div>
+        <div class="gh-stat-val" id="statTests">0</div>
+      </div>
+      <div class="gh-stat">
+        <div class="gh-stat-label">Items Practiced</div>
+        <div class="gh-stat-val" id="statItems">0</div>
+      </div>
+      <div class="gh-stat">
+        <div class="gh-stat-label">Current Streak</div>
+        <div class="gh-stat-val" style="color:var(--accent)" id="statStreak">0d</div>
+      </div>
+      <div class="gh-stat">
+        <div class="gh-stat-label">Bank Completed</div>
+        <div class="gh-stat-val" style="color:var(--secondary)" id="statBankPct">0%</div>
+      </div>
+    </div>
+
+    <!-- GitHub Contribution Activity Graph -->
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <strong style="font-size:0.95rem">Practice Activity</strong>
+        <span style="font-size:0.76rem;color:var(--muted)" id="hmSummary">Last 16 weeks</span>
+      </div>
+      <div class="heatmap-scroll">
+        <div class="heatmap-grid" id="heatmapGrid"></div>
+      </div>
+      <div class="hm-footer">
+        <span>Daily test volume</span>
+        <div class="hm-scale">
+          <span>Less</span>
+          <span class="hm-cell"></span>
+          <span class="hm-cell hm-l1"></span>
+          <span class="hm-cell hm-l2"></span>
+          <span class="hm-cell hm-l3"></span>
+          <span class="hm-cell hm-l4"></span>
+          <span>More</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- GitHub Language-Style Breakdown -->
+    <div class="card">
+      <strong style="font-size:0.95rem">Practice Breakdown</strong>
+      <div class="gh-bar-wrap">
+        <div class="gh-seg wat" id="segWat" style="width:14%"></div>
+        <div class="gh-seg sct-en" id="segEn" style="width:14%"></div>
+        <div class="gh-seg sct-ur" id="segUr" style="width:14%"></div>
+        <div class="gh-seg tat" id="segTat" style="width:14%"></div>
+        <div class="gh-seg ptr" id="segPtr" style="width:14%"></div>
+        <div class="gh-seg topic" id="segTopic" style="width:15%"></div>
+        <div class="gh-seg srt" id="segSrt" style="width:15%"></div>
+      </div>
+      <div class="gh-legend">
+        <div class="gh-legend-item"><span class="dot" style="background:#34d399"></span> WAT <strong style="color:var(--text)" id="legWat">0%</strong></div>
+        <div class="gh-legend-item"><span class="dot" style="background:#38bdf8"></span> SCT Eng <strong style="color:var(--text)" id="legEn">0%</strong></div>
+        <div class="gh-legend-item"><span class="dot" style="background:#a78bfa"></span> SCT Urdu <strong style="color:var(--text)" id="legUr">0%</strong></div>
+        <div class="gh-legend-item"><span class="dot" style="background:#22d3ee"></span> TAT <strong style="color:var(--text)" id="legTat">0%</strong></div>
+        <div class="gh-legend-item"><span class="dot" style="background:#f472b6"></span> Pointer <strong style="color:var(--text)" id="legPtr">0%</strong></div>
+        <div class="gh-legend-item"><span class="dot" style="background:#fb923c"></span> Topic <strong style="color:var(--text)" id="legTopic">0%</strong></div>
+        <div class="gh-legend-item"><span class="dot" style="background:#818cf8"></span> SRT <strong style="color:var(--text)" id="legSrt">0%</strong></div>
+      </div>
+    </div>
+
+    <!-- Bank Coverage -->
+    <div class="card">
+      <strong style="font-size:0.95rem;display:block;margin-bottom:14px">Content Bank Coverage</strong>
+      <div class="pool-item">
+        <div class="pool-head">
+          <span>WAT Words</span>
+          <span style="color:var(--muted)" id="covWatText">0 / 0</span>
+        </div>
+        <div class="mini-track"><div class="mini-fill" id="covWatBar" style="background:#34d399;width:0%"></div></div>
+      </div>
+      <div class="pool-item">
+        <div class="pool-head">
+          <span>SCT English</span>
+          <span style="color:var(--muted)" id="covEnText">0 / 0</span>
+        </div>
+        <div class="mini-track"><div class="mini-fill" id="covEnBar" style="background:#38bdf8;width:0%"></div></div>
+      </div>
+      <div class="pool-item">
+        <div class="pool-head">
+          <span>SCT Urdu</span>
+          <span style="color:var(--muted)" id="covUrText">0 / 0</span>
+        </div>
+        <div class="mini-track"><div class="mini-fill" id="covUrBar" style="background:#a78bfa;width:0%"></div></div>
+      </div>
+      <div class="pool-item">
+        <div class="pool-head">
+          <span>TAT Pictures</span>
+          <span style="color:var(--muted)" id="covTatText">0 / 0</span>
+        </div>
+        <div class="mini-track"><div class="mini-fill" id="covTatBar" style="background:#22d3ee;width:0%"></div></div>
+      </div>
+      <div class="pool-item">
+        <div class="pool-head">
+          <span>Pointer Stories</span>
+          <span style="color:var(--muted)" id="covPtrText">0 / 0</span>
+        </div>
+        <div class="mini-track"><div class="mini-fill" id="covPtrBar" style="background:#f472b6;width:0%"></div></div>
+      </div>
+      <div class="pool-item">
+        <div class="pool-head">
+          <span>Topic English</span>
+          <span style="color:var(--muted)" id="covTopicEnText">0 / 0</span>
+        </div>
+        <div class="mini-track"><div class="mini-fill" id="covTopicEnBar" style="background:#fb923c;width:0%"></div></div>
+      </div>
+      <div class="pool-item">
+        <div class="pool-head">
+          <span>Topic Urdu</span>
+          <span style="color:var(--muted)" id="covTopicUrText">0 / 0</span>
+        </div>
+        <div class="mini-track"><div class="mini-fill" id="covTopicUrBar" style="background:#f59e0b;width:0%"></div></div>
+      </div>
+      <div class="pool-item">
+        <div class="pool-head">
+          <span>Situation Reaction (SRT)</span>
+          <span style="color:var(--muted)" id="covSrtText">0 / 0</span>
+        </div>
+        <div class="mini-track"><div class="mini-fill" id="covSrtBar" style="background:#818cf8;width:0%"></div></div>
+      </div>
+    </div>
+
+    <!-- Recent History -->
+    <div class="card">
+      <strong style="font-size:0.95rem;display:block;margin-bottom:8px">Recent Sessions</strong>
+      <div id="historyList"></div>
+      <button class="btn-secondary history-more" id="historyMoreBtn" style="display:none" onclick="toggleHistory()"></button>
+    </div>
+  </section>
+</div>
+
+<!-- Smooth Scroll To Top Button -->
+<button class="scroll-top-btn" id="scrollTopBtn" onclick="smoothScrollTop()" aria-label="Scroll to top">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<!-- Ready Countdown Modal -->
+<div class="modal-backdrop" id="readyModal">
+  <div class="modal-box">
+    <div style="font-size:0.86rem;color:var(--muted);font-weight:700" id="readyTitle">GET YOUR PEN READY</div>
+    <div class="countdown-big" id="readyNumber">3</div>
+    <div style="font-size:0.84rem;color:var(--muted)">Test starting automatically...</div>
+  </div>
+</div>
+
+<!-- Completion Summary Modal -->
+<div class="modal-backdrop" id="summaryModal">
+  <div class="modal-box">
+    <div style="font-size:2.4rem;margin-bottom:6px">✅</div>
+    <h3 style="font-size:1.35rem;font-weight:900;margin-bottom:6px" id="sumTitle">Test Completed</h3>
+    <p style="font-size:0.88rem;color:var(--muted);margin-bottom:20px" id="sumDesc"></p>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <button class="btn-primary" onclick="closeSummary('progress')">View Progress</button>
+      <button class="btn-secondary" onclick="closeSummary('home')">Back to Home</button>
+    </div>
+  </div>
+</div>
+
+<script src="ISSB_Forge_Content_Bank.js"></script>
+<script>
+/* =========================================================================
+   STATE & STORAGE ENGINE
+   ========================================================================= */
+const STORAGE_KEY = 'issb_forge_v1';
+
+let state = loadState();
+let soundEnabled = true;
+let audioCtx = null;
+let wakeLock = null;
+
+// Navigation & History State
+let currentView = 'home';
+let historyDepth = 0;
+let menuOpen = false;
+let readyTimer = null;
+
+// Active Test Variables — WAT
+let watQueue = [];
+let watIndex = 0;
+let watSecPerWord = 10;
+let watTimeLeftMs = 0;
+let watInterval = null;
+let watPaused = false;
+let watIsLastRound = false;
+
+// Active Test Variables — SCT
+let sctLang = 'en';
+let sctQueue = [];
+let sctTotalSec = 240;
+let sctLeftSec = 240;
+let sctInterval = null;
+let sctPaused = false;
+let sctIsLastRound = false;
+
+// Active Test Variables — Pointer Story
+let ptrQueue = [];
+let ptrIndex = 0;
+let ptrMinsPerStory = 3;
+let ptrTotalSec = 180;
+let ptrLeftSec = 180;
+let ptrInterval = null;
+let ptrPaused = false;
+let ptrIsLastRound = false;
+let ptrCompletedCount = 0;
+
+// Active Test Variables — Topic Test
+let topicLang = 'en';
+let topicQueue = [];
+let topicIndex = 0;
+let topicMinsPerItem = 3;
+let topicTotalSec = 180;
+let topicLeftSec = 180;
+let topicInterval = null;
+let topicPaused = false;
+let topicIsLastRound = false;
+let topicCompletedCount = 0;
+
+// Active Test Variables — Situation Reaction (SRT)
+let srtQueue = [];
+let srtIndex = 0;
+let srtMinsPerItem = 2;
+let srtTotalSec = 120;
+let srtLeftSec = 120;
+let srtInterval = null;
+let srtPaused = false;
+let srtIsLastRound = false;
+let srtCompletedCount = 0;
+
+function defaultState() {
+  return {
+    used: { wat: [], sct_en: [], sct_ur: [], tat: [], pointer: [], topic_en: [], topic_ur: [], srt: [] },
+    history: [],
+    daily: {}
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    return {
+      used: {
+        wat: parsed.used?.wat || [],
+        sct_en: parsed.used?.sct_en || [],
+        sct_ur: parsed.used?.sct_ur || [],
+        tat: parsed.used?.tat || [],
+        pointer: parsed.used?.pointer || [],
+        topic_en: parsed.used?.topic_en || [],
+        topic_ur: parsed.used?.topic_ur || [],
+        srt: parsed.used?.srt || []
+      },
+      history: parsed.history || [],
+      daily: parsed.daily || {}
+    };
+  } catch {
+    return defaultState();
+  }
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  progressVersion++;
+}
+
+function todayKey() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function getUnusedIndices(poolKey, totalLen) {
+  const usedSet = new Set(state.used[poolKey]);
+  const unused = [];
+  for (let i = 0; i < totalLen; i++) {
+    if (!usedSet.has(i)) unused.push(i);
+  }
+  return unused;
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* =========================================================================
+   POOL CYCLE LOGIC
+   Every test picks fresh (unused) items at random. When fewer fresh items are
+   left than the selected count, the rest is topped up from a new cycle and the
+   pool restarts automatically (with a label), so practice never stops.
+   ========================================================================= */
+const CYCLE_LABEL = '🔁 Pool Complete · New Cycle';
+const CYCLE_SETUP_LABEL = '🔁 Pool Complete';
+const CYCLE_LABEL_SHORT = '🔁 New Cycle';
+const cycleState = {
+  wat: { b: -1, f: false, reset: false },
+  sct: { b: -1, f: false, reset: false },
+  tat: { b: -1, f: false, reset: false },
+  ptr: { b: -1, f: false, reset: false },
+  topic: { b: -1, f: false, reset: false },
+  srt: { b: -1, f: false, reset: false }
+};
+
+function buildCycleQueue(poolKey, bankLen, count, key) {
+  if (bankLen === 0) return null;
+  let unused = getUnusedIndices(poolKey, bankLen);
+  const remBefore = unused.length;
+  const c = { b: -1, f: false, reset: false };
+
+  if (remBefore === 0) {
+    state.used[poolKey] = [];
+    saveState();
+    unused = getUnusedIndices(poolKey, bankLen);
+    c.f = true;
+  }
+
+  let queue = shuffle(unused).slice(0, Math.min(count, unused.length));
+
+  if (!c.f && queue.length < count) {
+    const chosen = new Set(queue);
+    const rest = [];
+    for (let i = 0; i < bankLen; i++) if (!chosen.has(i)) rest.push(i);
+    const extra = shuffle(rest).slice(0, count - queue.length);
+    if (extra.length) {
+      c.b = queue.length;
+      queue = queue.concat(extra);
+    }
+  }
+
+  cycleState[key] = c;
+  return { queue, isLast: !c.f && remBefore <= count };
+}
+
+function updateCyclePill(id, key, isLast, idx) {
+  const el = document.getElementById(id);
+  const c = cycleState[key];
+  if (c.f || (c.b >= 0 && idx >= c.b)) {
+    el.textContent = key === 'sct' ? CYCLE_LABEL_SHORT : CYCLE_LABEL;
+    el.style.display = 'inline-flex';
+  } else if (isLast) {
+    el.textContent = 'Last Round';
+    el.style.display = 'inline-flex';
+  } else {
+    el.style.display = 'none';
+  }
+}
+
+function enterNewCycleIfNeeded(poolKey, key, idx) {
+  const c = cycleState[key];
+  if (c.b >= 0 && idx === c.b && !c.reset) {
+    state.used[poolKey] = [];
+    saveState();
+    c.reset = true;
+  }
+}
+
+function cycleNote(poolKey, bankLen, key) {
+  const c = cycleState[key];
+  if (c.f || c.reset) return ' 🔁 Pool complete — new cycle started!';
+  if (getUnusedIndices(poolKey, bankLen).length === 0) return ' 🔁 Pool complete — it will restart from the beginning.';
+  return '';
+}
+
+/* =========================================================================
+   SOUND ENGINE (OFFLINE WEB AUDIO API)
+   ========================================================================= */
+function initAudio() {
+  if (!audioCtx) {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (Ctx) audioCtx = new Ctx();
+  }
+  if (audioCtx && audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+}
+
+function playBeep(freq = 820, duration = 0.14, type = 'sine', vol = 0.22) {
+  if (!soundEnabled) return;
+  initAudio();
+  if (!audioCtx) return;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime + duration);
+}
+
+function playFinishChord() {
+  if (!soundEnabled) return;
+  playBeep(660, 0.16, 'triangle', 0.22);
+  setTimeout(() => playBeep(880, 0.24, 'triangle', 0.24), 160);
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById('soundIconOn').style.display = soundEnabled ? 'block' : 'none';
+  document.getElementById('soundIconOff').style.display = soundEnabled ? 'none' : 'block';
+  if (soundEnabled) playBeep(740, 0.09);
+}
+
+async function requestWakeLock() {
+  try {
+    if ('wakeLock' in navigator) {
+      wakeLock = await navigator.wakeLock.request('screen');
+    }
+  } catch {}
+}
+
+function releaseWakeLock() {
+  if (wakeLock) {
+    wakeLock.release().catch(() => {});
+    wakeLock = null;
+  }
+}
+
+/* =========================================================================
+   SMOOTH SCROLL & HARDWARE BACK BUTTON (HISTORY API) LOGIC
+   ========================================================================= */
+function smoothScrollTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+const navbarEl = document.getElementById('mainNavbar');
+const scrollTopEl = document.getElementById('scrollTopBtn');
+let navScrolled = false, topVisible = false, scrollTicking = false;
+
+function applyScrollState() {
+  scrollTicking = false;
+  const y = window.scrollY;
+  const sc = y > 24, tv = y > 220;
+  if (sc !== navScrolled) { navScrolled = sc; navbarEl.classList.toggle('scrolled', sc); }
+  if (tv !== topVisible) { topVisible = tv; scrollTopEl.classList.toggle('visible', tv); }
+}
+
+window.addEventListener('scroll', () => {
+  if (!scrollTicking) {
+    scrollTicking = true;
+    requestAnimationFrame(applyScrollState);
+  }
+}, { passive: true });
+
+function safePushState(stateObj, hash) {
+  try {
+    history.pushState(stateObj, '', hash);
+  } catch {
+    location.hash = hash;
+  }
+}
+
+function safeReplaceState(stateObj, hash) {
+  try {
+    history.replaceState(stateObj, '', hash);
+  } catch {}
+}
+
+function stopActiveTimers() {
+  if (readyTimer) {
+    clearInterval(readyTimer);
+    readyTimer = null;
+    document.getElementById('readyModal').classList.remove('open');
+  }
+  if (watInterval) { cancelAnimationFrame(watInterval); watInterval = null; releaseWakeLock(); }
+  if (sctInterval) { clearInterval(sctInterval); sctInterval = null; releaseWakeLock(); }
+  if (ptrInterval) { clearInterval(ptrInterval); ptrInterval = null; releaseWakeLock(); }
+  if (tatInterval) { clearInterval(tatInterval); tatInterval = null; releaseWakeLock(); }
+  if (topicInterval) { clearInterval(topicInterval); topicInterval = null; releaseWakeLock(); }
+  if (srtInterval) { clearInterval(srtInterval); srtInterval = null; releaseWakeLock(); }
+}
+
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+
+let activeViewEl = document.getElementById('view-home');
+
+function renderView(viewName, smoothTop = false) {
+  stopActiveTimers();
+  document.getElementById('summaryModal').classList.remove('open');
+
+  if (activeViewEl) activeViewEl.classList.remove('active');
+  if (!smoothTop && window.scrollY !== 0) {
+    window.scrollTo(0, 0);
+  }
+
+  if (viewName === 'home') updateHomeUI();
+  else if (viewName === 'wat-setup') updateWatSetupUI();
+  else if (viewName === 'sct-setup') updateSctSetupUI();
+  else if (viewName === 'tat-setup') updateTatSetupUI();
+  else if (viewName === 'pointer-setup') updatePtrSetupUI();
+  else if (viewName === 'topic-setup') updateTopicSetupUI();
+  else if (viewName === 'srt-setup') updateSrtSetupUI();
+  else if (viewName === 'progress') renderProgress();
+
+  const target = document.getElementById(`view-${viewName}`);
+  if (target) {
+    target.classList.add('active');
+    activeViewEl = target;
+  }
+  currentView = viewName;
+
+  if (smoothTop && window.scrollY !== 0) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function navigate(viewName, options = {}) {
+  const { replace = false } = options;
+
+  if (viewName === currentView && !menuOpen) {
+    smoothScrollTop();
+    return;
+  }
+
+  if (viewName === 'home') {
+    goHome();
+    return;
+  }
+
+  if (replace) {
+    safeReplaceState({ view: viewName, depth: historyDepth, menu: false }, '#' + viewName);
+  } else {
+    historyDepth++;
+    safePushState({ view: viewName, depth: historyDepth, menu: false }, '#' + viewName);
+  }
+  renderView(viewName, false);
+}
+
+function goBack() {
+  if (historyDepth > 0) {
+    history.back();
+  } else {
+    renderView('home', true);
+  }
+}
+
+function goHome() {
+  if (currentView === 'home' && !menuOpen) {
+    smoothScrollTop();
+    return;
+  }
+  if (historyDepth > 0) {
+    history.go(-historyDepth);
+  } else {
+    safeReplaceState({ view: 'home', depth: 0, menu: false }, '#home');
+    renderView('home', true);
+  }
+}
+
+function handleBrandClick() {
+  if (menuOpen) {
+    closeMenu();
+    setTimeout(() => {
+      if (currentView === 'home') smoothScrollTop();
+      else goHome();
+    }, 40);
+    return;
+  }
+  if (currentView === 'home') {
+    smoothScrollTop();
+  } else {
+    goHome();
+  }
+}
+
+function openMenuUI() {
+  menuOpen = true;
+  document.getElementById('menuOverlay').classList.add('open');
+  document.getElementById('menuDrawer').classList.add('open');
+  updateMenuBadges();
+}
+
+function closeMenuUI() {
+  menuOpen = false;
+  document.getElementById('menuOverlay').classList.remove('open');
+  document.getElementById('menuDrawer').classList.remove('open');
+}
+
+function toggleMenu() {
+  if (menuOpen) {
+    closeMenu();
+  } else {
+    openMenuUI();
+    historyDepth++;
+    safePushState({ view: currentView, depth: historyDepth, menu: true }, '#' + currentView + '-menu');
+  }
+}
+
+function closeMenu() {
+  if (!menuOpen) return;
+  closeMenuUI();
+  if (history.state && history.state.menu) {
+    history.back();
+  }
+}
+
+function menuNavigate(dest) {
+  const hadMenuState = history.state && history.state.menu;
+  closeMenuUI();
+
+  if (dest === currentView) {
+    if (hadMenuState) history.back();
+    smoothScrollTop();
+    return;
+  }
+
+  if (dest === 'home') {
+    goHome();
+    return;
+  }
+
+  if (hadMenuState) {
+    safeReplaceState({ view: dest, depth: historyDepth, menu: false }, '#' + dest);
+    renderView(dest, false);
+  } else {
+    navigate(dest);
+  }
+}
+
+// Listen to Phone / Browser Back Button
+window.addEventListener('popstate', (e) => {
+  const st = e.state || { view: 'home', depth: 0, menu: false };
+  historyDepth = typeof st.depth === 'number' ? st.depth : 0;
+
+  if (menuOpen && !st.menu) {
+    closeMenuUI();
+    if (st.view === currentView) return;
+  }
+
+  if (st.menu && !menuOpen) {
+    openMenuUI();
+    return;
+  }
+
+  const summaryModal = document.getElementById('summaryModal');
+  if (summaryModal.classList.contains('open')) {
+    summaryModal.classList.remove('open');
+  }
+
+  const targetView = st.view || 'home';
+  if (targetView !== currentView) {
+    renderView(targetView, false);
+  } else {
+    stopActiveTimers();
+  }
+});
+
+// Initialize base home state so pressing Back on Home exits the website
+safeReplaceState({ view: 'home', depth: 0, menu: false }, '#home');
+
+/* =========================================================================
+   HOME & MENU UI UPDATES
+   ========================================================================= */
+function updateMenuBadges() {
+  const watRem = getUnusedIndices('wat', WAT_WORDS.length).length;
+  const sctRem = getUnusedIndices('sct_en', SCT_ENGLISH.length).length + getUnusedIndices('sct_ur', SCT_URDU.length).length;
+  const ptrRem = getUnusedIndices('pointer', POINTER_STORIES.length).length;
+  const tatRem = getUnusedIndices('tat', TAT_IMAGE_COUNT).length;
+  const srtRem = getUnusedIndices('srt', SRT_SITUATIONS.length).length;
+
+  document.getElementById('menuWatRem').textContent = `${watRem} left`;
+  document.getElementById('menuSctRem').textContent = `${sctRem} left`;
+  document.getElementById('menuPtrRem').textContent = `${ptrRem} left`;
+  document.getElementById('menuTatRem').textContent = `${tatRem} left`;
+  document.getElementById('menuSrtRem').textContent = `${srtRem} left`;
+  document.getElementById('menuTotalTests').textContent = `${state.history.length} tests`;
+}
+
+function calculateStreak() {
+  let streak = 0;
+  const d = new Date();
+  while (true) {
+    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    if (state.daily[key] && state.daily[key] > 0) {
+      streak++;
+      d.setDate(d.getDate() - 1);
+    } else {
+      if (streak === 0 && key === todayKey()) {
+        d.setDate(d.getDate() - 1);
+        const yKey = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        if (state.daily[yKey] && state.daily[yKey] > 0) continue;
+      }
+      break;
+    }
+  }
+  return streak;
+}
+
+let lastHomeVersion = -1;
+let lastHomeDay = '';
+
+function updateHomeUI() {
+  const today = todayKey();
+  if (lastHomeVersion === progressVersion && lastHomeDay === today) return;
+  lastHomeVersion = progressVersion;
+  lastHomeDay = today;
+
+  const watRem = getUnusedIndices('wat', WAT_WORDS.length).length;
+  const enRem = getUnusedIndices('sct_en', SCT_ENGLISH.length).length;
+  const urRem = getUnusedIndices('sct_ur', SCT_URDU.length).length;
+  const ptrRem = getUnusedIndices('pointer', POINTER_STORIES.length).length;
+  const tEnRem = getUnusedIndices('topic_en', TOPIC_ENGLISH.length).length;
+  const tUrRem = getUnusedIndices('topic_ur', TOPIC_URDU.length).length;
+  const srtRem = getUnusedIndices('srt', SRT_SITUATIONS.length).length;
+  const tatRem = getUnusedIndices('tat', TAT_IMAGE_COUNT).length;
+
+  const totalBank = TAT_IMAGE_COUNT + WAT_WORDS.length + SCT_ENGLISH.length + SCT_URDU.length + POINTER_STORIES.length + TOPIC_ENGLISH.length + TOPIC_URDU.length + SRT_SITUATIONS.length;
+
+  document.getElementById('heroWatCount').textContent = `· ${watRem} left`;
+  document.getElementById('homePoolStatus').textContent = `${totalBank} Items · 6 ISSB Modules`;
+  document.getElementById('cardWatSub').textContent = `${watRem} of ${WAT_WORDS.length} fresh words left`;
+  document.getElementById('cardSctSub').textContent = `Eng: ${enRem} left · Urdu: ${urRem} left`;
+  document.getElementById('cardTatSub').textContent = `${tatRem} of ${TAT_IMAGE_COUNT} fresh pictures left`;
+  document.getElementById('cardPtrSub').textContent = `${ptrRem} of ${POINTER_STORIES.length} fresh stories left`;
+  document.getElementById('cardTopicSub').textContent = `Eng: ${tEnRem} left · Urdu: ${tUrRem} left`;
+  document.getElementById('cardSrtSub').textContent = `${srtRem} of ${SRT_SITUATIONS.length} fresh situations left`;
+  document.getElementById('cardProgSub').textContent = `${state.history.length} sessions logged`;
+  document.getElementById('homeStreakText').textContent = `${calculateStreak()} day streak`;
+}
+
+/* =========================================================================
+   READY COUNTDOWN HELPER
+   ========================================================================= */
+function runReadyCountdown(titleText, onDone) {
+  initAudio();
+  const modal = document.getElementById('readyModal');
+  const numEl = document.getElementById('readyNumber');
+  document.getElementById('readyTitle').textContent = titleText;
+  modal.classList.add('open');
+
+  let n = 3;
+  numEl.textContent = n;
+  playBeep(520, 0.08);
+
+  if (readyTimer) clearInterval(readyTimer);
+  readyTimer = setInterval(() => {
+    n--;
+    if (n > 0) {
+      numEl.style.animation = 'none';
+      void numEl.offsetWidth;
+      numEl.style.animation = 'popWord 0.1s ease-out';
+      numEl.textContent = n;
+      playBeep(520, 0.08);
+    } else {
+      clearInterval(readyTimer);
+      readyTimer = null;
+      modal.classList.remove('open');
+      playBeep(880, 0.16);
+      onDone();
+    }
+  }, 850);
+}
+
+/* =========================================================================
+   WAT MODULE
+   ========================================================================= */
+function updateWatSetupUI() {
+  const sec = Number(document.getElementById('watTimeRange').value);
+  const count = Number(document.getElementById('watCountRange').value);
+  document.getElementById('watTimeVal').textContent = sec;
+  document.getElementById('watCountVal').textContent = count;
+
+  const unused = getUnusedIndices('wat', WAT_WORDS.length);
+  const rem = unused.length;
+  const info = document.getElementById('watPoolInfo');
+  const resetBtn = document.getElementById('watResetBtn');
+  const lastBadge = document.getElementById('watLastRoundSetup');
+  const startBtn = document.getElementById('watStartBtn');
+
+  info.textContent = `Fresh words remaining: ${rem} / ${WAT_WORDS.length}`;
+  resetBtn.style.display = rem < WAT_WORDS.length ? 'inline-block' : 'none';
+
+  if (rem === 0) {
+    lastBadge.textContent = CYCLE_SETUP_LABEL;
+    lastBadge.style.display = 'inline-flex';
+    const actual = Math.min(count, WAT_WORDS.length);
+    startBtn.textContent = `Start New Cycle (${actual} Words)`;
+    startBtn.onclick = prepareWatTest;
+    document.getElementById('watPoolInfo').textContent += ' · Pool complete ✓';
+  } else {
+    const isLast = rem <= count;
+    lastBadge.textContent = '🔥 Last Round';
+    lastBadge.style.display = isLast ? 'inline-flex' : 'none';
+    const actual = isLast ? Math.min(count, WAT_WORDS.length) : count;
+    startBtn.textContent = isLast ? `Start Last Round (${actual} Words)` : `Start WAT Test (${actual} Words)`;
+    startBtn.onclick = prepareWatTest;
+  }
+}
+
+function prepareWatTest() {
+  const sec = Number(document.getElementById('watTimeRange').value);
+  const count = Number(document.getElementById('watCountRange').value);
+  const pick = buildCycleQueue('wat', WAT_WORDS.length, count, 'wat');
+  if (!pick) return;
+
+  watIsLastRound = pick.isLast;
+  watQueue = pick.queue;
+  watIndex = 0;
+  watSecPerWord = sec;
+  watPaused = false;
+
+  runReadyCountdown('WAT — PEN & PAPER READY', () => {
+    startWatActive();
+  });
+}
+
+function startWatActive() {
+  navigate('wat-active');
+  requestWakeLock();
+  document.getElementById('watLastRoundActive').style.display = watIsLastRound ? 'inline-flex' : 'none';
+  document.getElementById('watPauseBtn').textContent = 'Pause';
+  showWatWord();
+}
+
+function showWatWord() {
+  const wordIdx = watQueue[watIndex];
+  enterNewCycleIfNeeded('wat', 'wat', watIndex);
+  updateCyclePill('watLastRoundActive', 'wat', watIsLastRound, watIndex);
+  const wordText = WAT_WORDS[wordIdx];
+  const wordEl = document.getElementById('watWordDisplay');
+
+  wordEl.style.animation = 'none';
+  void wordEl.offsetWidth;
+  wordEl.style.animation = 'popWord 0.1s ease-out';
+  wordEl.textContent = wordText.toUpperCase();
+
+  document.getElementById('watCounterText').textContent = `Word ${watIndex + 1} / ${watQueue.length}`;
+  document.getElementById('watProgressBar').style.transform = `scaleX(${(watIndex + 1) / watQueue.length})`;
+
+  const totalMs = watSecPerWord * 1000;
+  watTimeLeftMs = totalMs;
+  const circumference = 2 * Math.PI * 98;
+  const circle = document.getElementById('watCircle');
+  const secEl = document.getElementById('watSecDisplay');
+  circle.style.strokeDasharray = circumference;
+  circle.style.strokeDashoffset = 0;
+  circle.style.stroke = 'var(--accent)';
+  secEl.textContent = `${Math.ceil(totalMs / 1000)}s`;
+
+  let lastTick = performance.now();
+  let lastSec = Math.ceil(totalMs / 1000);
+  let lastWarn = false;
+  if (watInterval) cancelAnimationFrame(watInterval);
+
+  const tick = (now) => {
+    if (watPaused) {
+      lastTick = now;
+      watInterval = requestAnimationFrame(tick);
+      return;
+    }
+    watTimeLeftMs -= (now - lastTick);
+    lastTick = now;
+
+    if (watTimeLeftMs <= 0) {
+      watInterval = null;
+      if (!state.used.wat.includes(wordIdx)) {
+        state.used.wat.push(wordIdx);
+        saveState();
+      }
+      if (watIndex + 1 < watQueue.length) {
+        playBeep(860, 0.14, 'sine', 0.25);
+        watIndex++;
+        showWatWord();
+      } else {
+        playFinishChord();
+        endWatTest(true);
+      }
+      return;
+    }
+
+    const ratio = watTimeLeftMs / totalMs;
+    circle.style.strokeDashoffset = circumference * (1 - ratio);
+    const secLeft = Math.ceil(watTimeLeftMs / 1000);
+    if (secLeft !== lastSec) {
+      lastSec = secLeft;
+      secEl.textContent = `${secLeft}s`;
+      const warn = secLeft <= 3;
+      if (warn !== lastWarn) {
+        lastWarn = warn;
+        circle.style.stroke = warn ? 'var(--warn)' : 'var(--accent)';
+      }
+    }
+    watInterval = requestAnimationFrame(tick);
+  };
+  watInterval = requestAnimationFrame(tick);
+}
+
+function toggleWatPause() {
+  watPaused = !watPaused;
+  document.getElementById('watPauseBtn').textContent = watPaused ? 'Resume' : 'Pause';
+}
+
+function endWatTest(completed) {
+  if (watInterval) { cancelAnimationFrame(watInterval); watInterval = null; }
+  releaseWakeLock();
+
+  if (completed) {
+    logSession('WAT', watQueue.length, `${watSecPerWord}s/word`);
+    showSummary('WAT Completed!', `${watQueue.length} words practiced at ${watSecPerWord} seconds each.${watIsLastRound ? ' (Last Round Finished!)' : ''}${cycleNote('wat', WAT_WORDS.length, 'wat')}`);
+  } else {
+    goBack();
+  }
+}
+
+/* =========================================================================
+   SCT MODULE
+   ========================================================================= */
+function setSctLang(lang) {
+  sctLang = lang;
+  document.getElementById('langEnBtn').classList.toggle('active', lang === 'en');
+  document.getElementById('langUrBtn').classList.toggle('active', lang === 'ur');
+  updateSctSetupUI();
+}
+
+function updateSctSetupUI() {
+  const mins = Number(document.getElementById('sctTimeRange').value);
+  const count = Number(document.getElementById('sctCountRange').value);
+  document.getElementById('sctTimeVal').textContent = mins;
+  document.getElementById('sctCountVal').textContent = count;
+
+  const poolKey = sctLang === 'en' ? 'sct_en' : 'sct_ur';
+  const bank = sctLang === 'en' ? SCT_ENGLISH : SCT_URDU;
+  const unused = getUnusedIndices(poolKey, bank.length);
+  const rem = unused.length;
+
+  document.getElementById('sctPoolInfo').textContent = `Fresh ${sctLang === 'en' ? 'English' : 'Urdu'} sentences: ${rem} / ${bank.length}`;
+  document.getElementById('sctResetBtn').style.display = rem < bank.length ? 'inline-block' : 'none';
+
+  const lastBadge = document.getElementById('sctLastRoundSetup');
+  const startBtn = document.getElementById('sctStartBtn');
+
+  if (rem === 0) {
+    lastBadge.textContent = CYCLE_SETUP_LABEL;
+    lastBadge.style.display = 'inline-flex';
+    const actual = Math.min(count, bank.length);
+    startBtn.textContent = `Start New Cycle (${actual} Sentences)`;
+    startBtn.onclick = prepareSctTest;
+    document.getElementById('sctPoolInfo').textContent += ' · Pool complete ✓';
+  } else {
+    const isLast = rem <= count;
+    lastBadge.textContent = '🔥 Last Round';
+    lastBadge.style.display = isLast ? 'inline-flex' : 'none';
+    const actual = isLast ? Math.min(count, bank.length) : count;
+    startBtn.textContent = isLast ? `Start Last Round (${actual} Sentences)` : `Start SCT Test (${actual} Sentences)`;
+    startBtn.onclick = prepareSctTest;
+  }
+}
+
+function prepareSctTest() {
+  const mins = Number(document.getElementById('sctTimeRange').value);
+  const count = Number(document.getElementById('sctCountRange').value);
+  const poolKey = sctLang === 'en' ? 'sct_en' : 'sct_ur';
+  const bank = sctLang === 'en' ? SCT_ENGLISH : SCT_URDU;
+  const pick = buildCycleQueue(poolKey, bank.length, count, 'sct');
+  if (!pick) return;
+
+  sctIsLastRound = pick.isLast;
+  sctQueue = pick.queue;
+  sctTotalSec = mins * 60;
+  sctLeftSec = sctTotalSec;
+
+  runReadyCountdown(`SCT (${sctLang === 'en' ? 'ENGLISH' : 'URDU'}) — READY`, () => {
+    startSctActive();
+  });
+}
+
+function startSctActive() {
+  navigate('sct-active');
+  requestWakeLock();
+
+  const bank = sctLang === 'en' ? SCT_ENGLISH : SCT_URDU;
+  document.getElementById('sctActiveMeta').textContent = `SCT · ${sctLang === 'en' ? 'ENGLISH' : 'URDU'} · ${sctQueue.length} SENTENCES`;
+  updateCyclePill('sctLastRoundActive', 'sct', sctIsLastRound, Number.MAX_SAFE_INTEGER);
+
+  const container = document.getElementById('sctListContainer');
+  container.innerHTML = sctQueue.map((idx, i) => `
+    <div class="sct-row ${sctLang === 'ur' ? 'urdu' : ''}">
+      <span class="sct-num">${i + 1}.</span>
+      <span>${bank[idx]}</span>
+    </div>
+  `).join('');
+
+  sctPaused = false;
+  setSctPauseIcon(false);
+  document.getElementById('sctClockDisplay').classList.remove('paused');
+  updateSctClock();
+  if (sctInterval) clearInterval(sctInterval);
+  sctInterval = setInterval(() => {
+    if (sctPaused) return;
+    sctLeftSec--;
+    updateSctClock();
+    if (sctLeftSec === 30) playBeep(600, 0.14);
+    if (sctLeftSec <= 0) {
+      clearInterval(sctInterval);
+      sctInterval = null;
+      playFinishChord();
+      finishSctTest(true);
+    }
+  }, 1000);
+}
+
+const SCT_PAUSE_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.3"/><rect x="14" y="5" width="4" height="14" rx="1.3"/></svg>';
+const SCT_PLAY_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+
+function setSctPauseIcon(paused) {
+  const btn = document.getElementById('sctPauseBtn');
+  btn.innerHTML = paused ? SCT_PLAY_ICON : SCT_PAUSE_ICON;
+  btn.setAttribute('aria-label', paused ? 'Resume' : 'Pause');
+}
+
+function toggleSctPause() {
+  sctPaused = !sctPaused;
+  setSctPauseIcon(sctPaused);
+  document.getElementById('sctClockDisplay').classList.toggle('paused', sctPaused);
+}
+
+function updateSctClock() {
+  const m = String(Math.floor(Math.max(0, sctLeftSec) / 60)).padStart(2, '0');
+  const s = String(Math.max(0, sctLeftSec) % 60).padStart(2, '0');
+  const el = document.getElementById('sctClockDisplay');
+  el.textContent = `${m}:${s}`;
+  el.classList.toggle('warn', sctLeftSec <= 30);
+  document.getElementById('sctProgressBar').style.transform = `scaleX(${Math.max(0, sctLeftSec / sctTotalSec)})`;
+}
+
+function finishSctTest(save) {
+  if (sctInterval) { clearInterval(sctInterval); sctInterval = null; }
+  releaseWakeLock();
+
+  if (save) {
+    const poolKey = sctLang === 'en' ? 'sct_en' : 'sct_ur';
+    const sctCycle = cycleState.sct;
+    let toMark = sctQueue;
+    if (sctCycle.b >= 0) {
+      state.used[poolKey] = [];
+      sctCycle.reset = true;
+      toMark = sctQueue.slice(sctCycle.b);
+    }
+    toMark.forEach(idx => {
+      if (!state.used[poolKey].includes(idx)) state.used[poolKey].push(idx);
+    });
+    saveState();
+
+    const elapsedSec = Math.max(1, sctTotalSec - sctLeftSec);
+    const minStr = `${Math.floor(elapsedSec / 60)}m ${elapsedSec % 60}s`;
+    const typeLabel = sctLang === 'en' ? 'SCT-EN' : 'SCT-UR';
+    logSession(typeLabel, sctQueue.length, minStr);
+
+    showSummary('SCT Completed!', `${sctQueue.length} ${sctLang === 'en' ? 'English' : 'Urdu'} sentences completed in ${minStr}.${sctIsLastRound ? ' (Last Round Finished!)' : ''}${cycleNote(poolKey, (sctLang === 'en' ? SCT_ENGLISH : SCT_URDU).length, 'sct')}`);
+  } else {
+    goBack();
+  }
+}
+
+/* =========================================================================
+   POINTER STORY MODULE
+   ========================================================================= */
+function updatePtrSetupUI() {
+  const mins = Number(document.getElementById('ptrTimeRange').value);
+  const count = Number(document.getElementById('ptrCountRange').value);
+  document.getElementById('ptrTimeVal').textContent = mins;
+  document.getElementById('ptrCountVal').textContent = count;
+
+  const unused = getUnusedIndices('pointer', POINTER_STORIES.length);
+  const rem = unused.length;
+
+  document.getElementById('ptrPoolInfo').textContent = `Fresh stories remaining: ${rem} / ${POINTER_STORIES.length}`;
+  document.getElementById('ptrResetBtn').style.display = rem < POINTER_STORIES.length ? 'inline-block' : 'none';
+
+  const lastBadge = document.getElementById('ptrLastRoundSetup');
+  const startBtn = document.getElementById('ptrStartBtn');
+
+  if (rem === 0) {
+    lastBadge.textContent = CYCLE_SETUP_LABEL;
+    lastBadge.style.display = 'inline-flex';
+    const actual = Math.min(count, POINTER_STORIES.length);
+    startBtn.textContent = `Start New Cycle (${actual} Stories)`;
+    startBtn.onclick = preparePtrTest;
+    document.getElementById('ptrPoolInfo').textContent += ' · Pool complete ✓';
+  } else {
+    const isLast = rem <= count;
+    lastBadge.textContent = '🔥 Last Round';
+    lastBadge.style.display = isLast ? 'inline-flex' : 'none';
+    const actual = isLast ? Math.min(count, POINTER_STORIES.length) : count;
+    startBtn.textContent = isLast ? `Start Last Round (${actual} Stories)` : `Start Pointer Story (${actual} Stories)`;
+    startBtn.onclick = preparePtrTest;
+  }
+}
+
+function preparePtrTest() {
+  const mins = Number(document.getElementById('ptrTimeRange').value);
+  const count = Number(document.getElementById('ptrCountRange').value);
+  const pick = buildCycleQueue('pointer', POINTER_STORIES.length, count, 'ptr');
+  if (!pick) return;
+
+  ptrIsLastRound = pick.isLast;
+  ptrQueue = pick.queue;
+  ptrIndex = 0;
+  ptrMinsPerStory = mins;
+  ptrPaused = false;
+  ptrCompletedCount = 0;
+
+  runReadyCountdown('POINTER STORY — PEN & PAPER READY', () => {
+    startPtrActive();
+  });
+}
+
+function startPtrActive() {
+  navigate('pointer-active');
+  requestWakeLock();
+  document.getElementById('ptrLastRoundActive').style.display = ptrIsLastRound ? 'inline-flex' : 'none';
+  document.getElementById('ptrPauseBtn').textContent = 'Pause';
+  showPtrStory();
+}
+
+function showPtrStory() {
+  const storyIdx = ptrQueue[ptrIndex];
+  enterNewCycleIfNeeded('pointer', 'ptr', ptrIndex);
+  updateCyclePill('ptrLastRoundActive', 'ptr', ptrIsLastRound, ptrIndex);
+  const lineEl = document.getElementById('ptrLineDisplay');
+  lineEl.style.animation = 'none';
+  void lineEl.offsetWidth;
+  lineEl.style.animation = 'popWord 0.1s ease-out';
+  lineEl.textContent = POINTER_STORIES[storyIdx];
+
+  document.getElementById('ptrCounterText').textContent = `Story ${ptrIndex + 1} / ${ptrQueue.length}`;
+  document.getElementById('ptrProgressBar').style.transform = `scaleX(${(ptrIndex + 1) / ptrQueue.length})`;
+  document.getElementById('ptrNextBtn').textContent = ptrIndex + 1 < ptrQueue.length ? 'Next Story →' : 'Finish Stories ✓';
+
+  ptrTotalSec = ptrMinsPerStory * 60;
+  ptrLeftSec = ptrTotalSec;
+  updatePtrClock();
+
+  if (ptrInterval) clearInterval(ptrInterval);
+  ptrInterval = setInterval(() => {
+    if (ptrPaused) return;
+    ptrLeftSec--;
+    updatePtrClock();
+    if (ptrLeftSec === 30) playBeep(600, 0.14);
+    if (ptrLeftSec <= 0) {
+      clearInterval(ptrInterval);
+      ptrInterval = null;
+      nextPtrStory(false);
+    }
+  }, 1000);
+}
+
+function updatePtrClock() {
+  const m = String(Math.floor(Math.max(0, ptrLeftSec) / 60)).padStart(2, '0');
+  const s = String(Math.max(0, ptrLeftSec) % 60).padStart(2, '0');
+  const el = document.getElementById('ptrClockDisplay');
+  el.textContent = `${m}:${s}`;
+  el.classList.toggle('warn', ptrLeftSec <= 30);
+}
+
+function togglePtrPause() {
+  ptrPaused = !ptrPaused;
+  document.getElementById('ptrPauseBtn').textContent = ptrPaused ? 'Resume' : 'Pause';
+}
+
+function nextPtrStory(manual) {
+  if (ptrInterval) { clearInterval(ptrInterval); ptrInterval = null; }
+  const storyIdx = ptrQueue[ptrIndex];
+  if (!state.used.pointer.includes(storyIdx)) {
+    state.used.pointer.push(storyIdx);
+    saveState();
+  }
+  ptrCompletedCount++;
+
+  if (ptrIndex + 1 < ptrQueue.length) {
+    playBeep(860, 0.14, 'sine', 0.25);
+    ptrIndex++;
+    ptrPaused = false;
+    document.getElementById('ptrPauseBtn').textContent = 'Pause';
+    showPtrStory();
+  } else {
+    playFinishChord();
+    endPtrTest(true);
+  }
+}
+
+function endPtrTest(completed) {
+  if (ptrInterval) { clearInterval(ptrInterval); ptrInterval = null; }
+  releaseWakeLock();
+
+  if (completed) {
+    logSession('POINTER', ptrCompletedCount, `${ptrMinsPerStory}m/story`);
+    showSummary('Pointer Stories Completed!', `${ptrCompletedCount} pointer stories practiced at ${ptrMinsPerStory} min each.${ptrIsLastRound ? ' (Last Round Finished!)' : ''}${cycleNote('pointer', POINTER_STORIES.length, 'ptr')}`);
+  } else {
+    goBack();
+  }
+}
+
+/* =========================================================================
+   TAT (PICTURE STORY) MODULE
+   30 sec picture observe -> story writing time (picture stays visible)
+   ========================================================================= */
+const TAT_OBSERVE_SEC = 30;
+let tatQueue = [];
+let tatIndex = 0;
+let tatWriteMins = 4;
+let tatPhase = 'observe';
+let tatTotalSec = TAT_OBSERVE_SEC;
+let tatLeftSec = TAT_OBSERVE_SEC;
+let tatInterval = null;
+let tatPaused = false;
+let tatIsLastRound = false;
+let tatCompletedCount = 0;
+let tatExtIdx = 0;
+
+function tatImageSrc(num, extIdx) {
+  return encodeURI(`${TAT_IMAGE_PREFIX} (${num}).${TAT_IMAGE_EXTENSIONS[extIdx]}`);
+}
+
+function updateTatSetupUI() {
+  const mins = Number(document.getElementById('tatTimeRange').value);
+  const count = Number(document.getElementById('tatCountRange').value);
+  document.getElementById('tatTimeVal').textContent = mins;
+  document.getElementById('tatCountVal').textContent = count;
+
+  const rem = getUnusedIndices('tat', TAT_IMAGE_COUNT).length;
+
+  document.getElementById('tatPoolInfo').textContent = `Fresh pictures remaining: ${rem} / ${TAT_IMAGE_COUNT}`;
+  document.getElementById('tatResetBtn').style.display = rem < TAT_IMAGE_COUNT ? 'inline-block' : 'none';
+
+  const lastBadge = document.getElementById('tatLastRoundSetup');
+  const startBtn = document.getElementById('tatStartBtn');
+
+  if (rem === 0) {
+    lastBadge.textContent = CYCLE_SETUP_LABEL;
+    lastBadge.style.display = 'inline-flex';
+    const actual = Math.min(count, TAT_IMAGE_COUNT);
+    startBtn.textContent = `Start New Cycle (${actual} Picture${actual > 1 ? 's' : ''})`;
+    document.getElementById('tatPoolInfo').textContent += ' · Pool complete ✓';
+  } else {
+    const isLast = rem <= count;
+    lastBadge.textContent = '🔥 Last Round';
+    lastBadge.style.display = isLast ? 'inline-flex' : 'none';
+    const actual = isLast ? Math.min(count, TAT_IMAGE_COUNT) : count;
+    startBtn.textContent = isLast ? `Start Last Round (${actual} Picture${actual > 1 ? 's' : ''})` : `Start Picture Story (${actual} Picture${actual > 1 ? 's' : ''})`;
+  }
+  startBtn.onclick = prepareTatTest;
+}
+
+function prepareTatTest() {
+  const mins = Number(document.getElementById('tatTimeRange').value);
+  const count = Number(document.getElementById('tatCountRange').value);
+  const pick = buildCycleQueue('tat', TAT_IMAGE_COUNT, count, 'tat');
+  if (!pick) return;
+
+  tatIsLastRound = pick.isLast;
+  tatQueue = pick.queue;
+  tatIndex = 0;
+  tatWriteMins = mins;
+  tatPaused = false;
+  tatCompletedCount = 0;
+
+  runReadyCountdown('PICTURE STORY — PEN & PAPER READY', () => {
+    startTatActive();
+  });
+}
+
+function startTatActive() {
+  navigate('tat-active');
+  requestWakeLock();
+  document.getElementById('tatPauseBtn').textContent = 'Pause';
+  showTatPicture();
+}
+
+function loadTatImage(num) {
+  const img = document.getElementById('tatImage');
+  const err = document.getElementById('tatImageError');
+  const total = TAT_IMAGE_EXTENSIONS.length;
+  let tries = 0;
+  err.style.display = 'none';
+  img.style.display = 'block';
+
+  const attempt = (extIdx) => {
+    img.onload = () => { tatExtIdx = extIdx; };
+    img.onerror = () => {
+      tries++;
+      if (tries < total) {
+        attempt((extIdx + 1) % total);
+      } else {
+        img.style.display = 'none';
+        err.style.display = 'block';
+        err.textContent = `Picture "${TAT_IMAGE_PREFIX} (${num})" nahi mili. Pictures ko isi folder me rakho (naam: ${TAT_IMAGE_PREFIX} (${num}).jpg ya .png).`;
+      }
+    };
+    img.src = tatImageSrc(num, extIdx);
+  };
+  attempt(tatExtIdx);
+}
+
+function setTatPhase(phase) {
+  tatPhase = phase;
+  const tag = document.getElementById('tatPhaseTag');
+  const hint = document.getElementById('tatHint');
+  const btn = document.getElementById('tatMainBtn');
+
+  if (phase === 'observe') {
+    tag.textContent = '👁 Observe Picture';
+    tag.classList.remove('write');
+    hint.textContent = 'Picture dhyan se dekho: kaun hai, kya ho raha hai, mahaul kaisa hai.';
+    btn.textContent = 'Start Writing Now ✍️';
+    tatTotalSec = TAT_OBSERVE_SEC;
+  } else {
+    tag.textContent = '✍️ Write Your Story';
+    tag.classList.add('write');
+    hint.textContent = 'Picture samne hai: past, present aur positive future ke saath story likho.';
+    btn.textContent = tatIndex + 1 < tatQueue.length ? 'Next Picture →' : 'Finish Pictures ✓';
+    tatTotalSec = tatWriteMins * 60;
+  }
+  tatLeftSec = tatTotalSec;
+  updateTatClock();
+}
+
+function showTatPicture() {
+  const picIdx = tatQueue[tatIndex];
+  enterNewCycleIfNeeded('tat', 'tat', tatIndex);
+  updateCyclePill('tatLastRoundActive', 'tat', tatIsLastRound, tatIndex);
+
+  loadTatImage(picIdx + 1);
+  const nextIdx = tatQueue[tatIndex + 1];
+  if (nextIdx !== undefined) {
+    const pre = new Image();
+    pre.src = tatImageSrc(nextIdx + 1, tatExtIdx);
+  }
+
+  document.getElementById('tatCounterText').textContent = `Picture ${tatIndex + 1} / ${tatQueue.length}`;
+  document.getElementById('tatProgressBar').style.transform = `scaleX(${(tatIndex + 1) / tatQueue.length})`;
+  setTatPhase('observe');
+
+  if (tatInterval) clearInterval(tatInterval);
+  tatInterval = setInterval(() => {
+    if (tatPaused) return;
+    tatLeftSec--;
+    updateTatClock();
+    if (tatPhase === 'write' && tatLeftSec === 30) playBeep(600, 0.14);
+    if (tatLeftSec <= 0) {
+      if (tatPhase === 'observe') {
+        startTatWriting();
+      } else {
+        clearInterval(tatInterval);
+        tatInterval = null;
+        nextTatPicture(false);
+      }
+    }
+  }, 1000);
+}
+
+function startTatWriting() {
+  playBeep(880, 0.2, 'sine', 0.26);
+  setTatPhase('write');
+}
+
+function updateTatClock() {
+  const left = Math.max(0, tatLeftSec);
+  const m = String(Math.floor(left / 60)).padStart(2, '0');
+  const s = String(left % 60).padStart(2, '0');
+  const el = document.getElementById('tatClockDisplay');
+  el.textContent = `${m}:${s}`;
+  el.classList.toggle('warn', tatPhase === 'write' && left <= 30);
+}
+
+function tatMainAction() {
+  if (tatPhase === 'observe') startTatWriting();
+  else nextTatPicture(true);
+}
+
+function toggleTatPause() {
+  tatPaused = !tatPaused;
+  document.getElementById('tatPauseBtn').textContent = tatPaused ? 'Resume' : 'Pause';
+}
+
+function nextTatPicture(manual) {
+  if (tatInterval) { clearInterval(tatInterval); tatInterval = null; }
+  const picIdx = tatQueue[tatIndex];
+  if (!state.used.tat.includes(picIdx)) {
+    state.used.tat.push(picIdx);
+    saveState();
+  }
+  tatCompletedCount++;
+
+  if (tatIndex + 1 < tatQueue.length) {
+    playBeep(860, 0.14, 'sine', 0.25);
+    tatIndex++;
+    tatPaused = false;
+    document.getElementById('tatPauseBtn').textContent = 'Pause';
+    showTatPicture();
+  } else {
+    playFinishChord();
+    endTatTest(true);
+  }
+}
+
+function endTatTest(completed) {
+  if (tatInterval) { clearInterval(tatInterval); tatInterval = null; }
+  releaseWakeLock();
+
+  if (completed) {
+    logSession('TAT', tatCompletedCount, `${tatWriteMins}m/story`);
+    showSummary('Picture Stories Completed!', `${tatCompletedCount} TAT pictures practiced (30s observe + ${tatWriteMins} min story each).${tatIsLastRound ? ' (Last Round Finished!)' : ''}${cycleNote('tat', TAT_IMAGE_COUNT, 'tat')}`);
+  } else {
+    goBack();
+  }
+}
+
+/* =========================================================================
+   TOPIC TEST MODULE
+   ========================================================================= */
+function setTopicLang(lang) {
+  topicLang = lang;
+  document.getElementById('topicLangEnBtn').classList.toggle('active', lang === 'en');
+  document.getElementById('topicLangUrBtn').classList.toggle('active', lang === 'ur');
+  updateTopicSetupUI();
+}
+
+function updateTopicSetupUI() {
+  const mins = Number(document.getElementById('topicTimeRange').value);
+  const count = Number(document.getElementById('topicCountRange').value);
+  document.getElementById('topicTimeVal').textContent = mins;
+  document.getElementById('topicCountVal').textContent = count;
+
+  const poolKey = topicLang === 'en' ? 'topic_en' : 'topic_ur';
+  const bank = topicLang === 'en' ? TOPIC_ENGLISH : TOPIC_URDU;
+  const unused = getUnusedIndices(poolKey, bank.length);
+  const rem = unused.length;
+
+  document.getElementById('topicPoolInfo').textContent = `Fresh ${topicLang === 'en' ? 'English' : 'Urdu'} topics: ${rem} / ${bank.length}`;
+  document.getElementById('topicResetBtn').style.display = rem < bank.length ? 'inline-block' : 'none';
+
+  const lastBadge = document.getElementById('topicLastRoundSetup');
+  const startBtn = document.getElementById('topicStartBtn');
+
+  if (rem === 0) {
+    lastBadge.textContent = CYCLE_SETUP_LABEL;
+    lastBadge.style.display = 'inline-flex';
+    const actual = Math.min(count, bank.length);
+    startBtn.textContent = `Start New Cycle (${actual} Topic${actual > 1 ? 's' : ''})`;
+    startBtn.onclick = prepareTopicTest;
+    document.getElementById('topicPoolInfo').textContent += ' · Pool complete ✓';
+  } else {
+    const isLast = rem <= count;
+    lastBadge.textContent = '🔥 Last Round';
+    lastBadge.style.display = isLast ? 'inline-flex' : 'none';
+    const actual = isLast ? Math.min(count, bank.length) : count;
+    startBtn.textContent = isLast ? `Start Last Round (${actual} Topic${actual > 1 ? 's' : ''})` : `Start Topic Test (${actual} Topic${actual > 1 ? 's' : ''})`;
+    startBtn.onclick = prepareTopicTest;
+  }
+}
+
+function prepareTopicTest() {
+  const mins = Number(document.getElementById('topicTimeRange').value);
+  const count = Number(document.getElementById('topicCountRange').value);
+  const poolKey = topicLang === 'en' ? 'topic_en' : 'topic_ur';
+  const bank = topicLang === 'en' ? TOPIC_ENGLISH : TOPIC_URDU;
+  const pick = buildCycleQueue(poolKey, bank.length, count, 'topic');
+  if (!pick) return;
+
+  topicIsLastRound = pick.isLast;
+  topicQueue = pick.queue;
+  topicIndex = 0;
+  topicMinsPerItem = mins;
+  topicPaused = false;
+  topicCompletedCount = 0;
+
+  runReadyCountdown(`TOPIC (${topicLang === 'en' ? 'ENGLISH' : 'URDU'}) — GET READY`, () => {
+    startTopicActive();
+  });
+}
+
+function startTopicActive() {
+  navigate('topic-active');
+  requestWakeLock();
+  document.getElementById('topicLastRoundActive').style.display = topicIsLastRound ? 'inline-flex' : 'none';
+  document.getElementById('topicPauseBtn').textContent = 'Pause';
+  showTopicItem();
+}
+
+function showTopicItem() {
+  const bank = topicLang === 'en' ? TOPIC_ENGLISH : TOPIC_URDU;
+  const topicIdx = topicQueue[topicIndex];
+  enterNewCycleIfNeeded(topicLang === 'en' ? 'topic_en' : 'topic_ur', 'topic', topicIndex);
+  updateCyclePill('topicLastRoundActive', 'topic', topicIsLastRound, topicIndex);
+  const titleEl = document.getElementById('topicTitleDisplay');
+
+  titleEl.className = topicLang === 'ur' ? 'prompt-text urdu' : 'prompt-text';
+  titleEl.style.animation = 'none';
+  void titleEl.offsetWidth;
+  titleEl.style.animation = 'popWord 0.1s ease-out';
+  titleEl.textContent = bank[topicIdx];
+
+  document.getElementById('topicActiveKicker').textContent = `Speak on Topic · ${topicLang === 'en' ? 'English' : 'اردو'}`;
+  document.getElementById('topicCounterText').textContent = `Topic ${topicIndex + 1} / ${topicQueue.length}`;
+  document.getElementById('topicProgressBar').style.transform = `scaleX(${(topicIndex + 1) / topicQueue.length})`;
+  document.getElementById('topicNextBtn').textContent = topicIndex + 1 < topicQueue.length ? 'Next Topic →' : 'Finish Topic ✓';
+
+  topicTotalSec = topicMinsPerItem * 60;
+  topicLeftSec = topicTotalSec;
+  updateTopicClock();
+
+  if (topicInterval) clearInterval(topicInterval);
+  topicInterval = setInterval(() => {
+    if (topicPaused) return;
+    topicLeftSec--;
+    updateTopicClock();
+    if (topicLeftSec === 30) playBeep(600, 0.14);
+    if (topicLeftSec <= 0) {
+      clearInterval(topicInterval);
+      topicInterval = null;
+      nextTopicItem(false);
+    }
+  }, 1000);
+}
+
+function updateTopicClock() {
+  const m = String(Math.floor(Math.max(0, topicLeftSec) / 60)).padStart(2, '0');
+  const s = String(Math.max(0, topicLeftSec) % 60).padStart(2, '0');
+  const el = document.getElementById('topicClockDisplay');
+  el.textContent = `${m}:${s}`;
+  el.classList.toggle('warn', topicLeftSec <= 30);
+}
+
+function toggleTopicPause() {
+  topicPaused = !topicPaused;
+  document.getElementById('topicPauseBtn').textContent = topicPaused ? 'Resume' : 'Pause';
+}
+
+function nextTopicItem(manual) {
+  if (topicInterval) { clearInterval(topicInterval); topicInterval = null; }
+  const poolKey = topicLang === 'en' ? 'topic_en' : 'topic_ur';
+  const topicIdx = topicQueue[topicIndex];
+  if (!state.used[poolKey].includes(topicIdx)) {
+    state.used[poolKey].push(topicIdx);
+    saveState();
+  }
+  topicCompletedCount++;
+
+  if (topicIndex + 1 < topicQueue.length) {
+    playBeep(860, 0.14, 'sine', 0.25);
+    topicIndex++;
+    topicPaused = false;
+    document.getElementById('topicPauseBtn').textContent = 'Pause';
+    showTopicItem();
+  } else {
+    playFinishChord();
+    endTopicTest(true);
+  }
+}
+
+function endTopicTest(completed) {
+  if (topicInterval) { clearInterval(topicInterval); topicInterval = null; }
+  releaseWakeLock();
+
+  if (completed) {
+    const typeLabel = topicLang === 'en' ? 'TOPIC-EN' : 'TOPIC-UR';
+    logSession(typeLabel, topicCompletedCount, `${topicMinsPerItem}m/topic`);
+    showSummary('Topic Test Completed!', `${topicCompletedCount} ${topicLang === 'en' ? 'English' : 'Urdu'} topic(s) practiced at ${topicMinsPerItem} min each.${topicIsLastRound ? ' (Last Round Finished!)' : ''}${cycleNote(topicLang === 'en' ? 'topic_en' : 'topic_ur', (topicLang === 'en' ? TOPIC_ENGLISH : TOPIC_URDU).length, 'topic')}`);
+  } else {
+    goBack();
+  }
+}
+
+/* =========================================================================
+   SITUATION REACTION (SRT) MODULE
+   ========================================================================= */
+function updateSrtSetupUI() {
+  const mins = Number(document.getElementById('srtTimeRange').value);
+  const count = Number(document.getElementById('srtCountRange').value);
+  document.getElementById('srtTimeVal').textContent = mins;
+  document.getElementById('srtCountVal').textContent = count;
+
+  const unused = getUnusedIndices('srt', SRT_SITUATIONS.length);
+  const rem = unused.length;
+
+  document.getElementById('srtPoolInfo').textContent = `Fresh situations remaining: ${rem} / ${SRT_SITUATIONS.length}`;
+  document.getElementById('srtResetBtn').style.display = rem < SRT_SITUATIONS.length ? 'inline-block' : 'none';
+
+  const lastBadge = document.getElementById('srtLastRoundSetup');
+  const startBtn = document.getElementById('srtStartBtn');
+
+  if (rem === 0) {
+    lastBadge.textContent = CYCLE_SETUP_LABEL;
+    lastBadge.style.display = 'inline-flex';
+    const actual = Math.min(count, SRT_SITUATIONS.length);
+    startBtn.textContent = `Start New Cycle (${actual} Situation${actual > 1 ? 's' : ''})`;
+    startBtn.onclick = prepareSrtTest;
+    document.getElementById('srtPoolInfo').textContent += ' · Pool complete ✓';
+  } else {
+    const isLast = rem <= count;
+    lastBadge.textContent = '🔥 Last Round';
+    lastBadge.style.display = isLast ? 'inline-flex' : 'none';
+    const actual = isLast ? Math.min(count, SRT_SITUATIONS.length) : count;
+    startBtn.textContent = isLast ? `Start Last Round (${actual} Situation${actual > 1 ? 's' : ''})` : `Start Situation Reaction (${actual} Situation${actual > 1 ? 's' : ''})`;
+    startBtn.onclick = prepareSrtTest;
+  }
+}
+
+function prepareSrtTest() {
+  const mins = Number(document.getElementById('srtTimeRange').value);
+  const count = Number(document.getElementById('srtCountRange').value);
+  const pick = buildCycleQueue('srt', SRT_SITUATIONS.length, count, 'srt');
+  if (!pick) return;
+
+  srtIsLastRound = pick.isLast;
+  srtQueue = pick.queue;
+  srtIndex = 0;
+  srtMinsPerItem = mins;
+  srtPaused = false;
+  srtCompletedCount = 0;
+
+  runReadyCountdown('SITUATION REACTION — PEN & PAPER READY', () => {
+    startSrtActive();
+  });
+}
+
+function startSrtActive() {
+  navigate('srt-active');
+  requestWakeLock();
+  document.getElementById('srtLastRoundActive').style.display = srtIsLastRound ? 'inline-flex' : 'none';
+  document.getElementById('srtPauseBtn').textContent = 'Pause';
+  showSrtItem();
+}
+
+function showSrtItem() {
+  const srtIdx = srtQueue[srtIndex];
+  enterNewCycleIfNeeded('srt', 'srt', srtIndex);
+  updateCyclePill('srtLastRoundActive', 'srt', srtIsLastRound, srtIndex);
+  const el = document.getElementById('srtSituationDisplay');
+  el.style.animation = 'none';
+  void el.offsetWidth;
+  el.style.animation = 'popWord 0.1s ease-out';
+  el.textContent = SRT_SITUATIONS[srtIdx];
+
+  document.getElementById('srtCounterText').textContent = `Situation ${srtIndex + 1} / ${srtQueue.length}`;
+  document.getElementById('srtProgressBar').style.transform = `scaleX(${(srtIndex + 1) / srtQueue.length})`;
+  document.getElementById('srtNextBtn').textContent = srtIndex + 1 < srtQueue.length ? 'Next Situation →' : 'Finish Test ✓';
+
+  srtTotalSec = srtMinsPerItem * 60;
+  srtLeftSec = srtTotalSec;
+  updateSrtClock();
+
+  if (srtInterval) clearInterval(srtInterval);
+  srtInterval = setInterval(() => {
+    if (srtPaused) return;
+    srtLeftSec--;
+    updateSrtClock();
+    if (srtLeftSec === 20) playBeep(600, 0.14);
+    if (srtLeftSec <= 0) {
+      clearInterval(srtInterval);
+      srtInterval = null;
+      nextSrtItem(false);
+    }
+  }, 1000);
+}
+
+function updateSrtClock() {
+  const m = String(Math.floor(Math.max(0, srtLeftSec) / 60)).padStart(2, '0');
+  const s = String(Math.max(0, srtLeftSec) % 60).padStart(2, '0');
+  const el = document.getElementById('srtClockDisplay');
+  el.textContent = `${m}:${s}`;
+  el.classList.toggle('warn', srtLeftSec <= 20);
+}
+
+function toggleSrtPause() {
+  srtPaused = !srtPaused;
+  document.getElementById('srtPauseBtn').textContent = srtPaused ? 'Resume' : 'Pause';
+}
+
+function nextSrtItem(manual) {
+  if (srtInterval) { clearInterval(srtInterval); srtInterval = null; }
+  const srtIdx = srtQueue[srtIndex];
+  if (!state.used.srt.includes(srtIdx)) {
+    state.used.srt.push(srtIdx);
+    saveState();
+  }
+  srtCompletedCount++;
+
+  if (srtIndex + 1 < srtQueue.length) {
+    playBeep(860, 0.14, 'sine', 0.25);
+    srtIndex++;
+    srtPaused = false;
+    document.getElementById('srtPauseBtn').textContent = 'Pause';
+    showSrtItem();
+  } else {
+    playFinishChord();
+    endSrtTest(true);
+  }
+}
+
+function endSrtTest(completed) {
+  if (srtInterval) { clearInterval(srtInterval); srtInterval = null; }
+  releaseWakeLock();
+
+  if (completed) {
+    logSession('SRT', srtCompletedCount, `${srtMinsPerItem}m/item`);
+    showSummary('Situation Reaction Completed!', `${srtCompletedCount} situation(s) practiced at ${srtMinsPerItem} min each.${srtIsLastRound ? ' (Last Round Finished!)' : ''}${cycleNote('srt', SRT_SITUATIONS.length, 'srt')}`);
+  } else {
+    goBack();
+  }
+}
+
+/* =========================================================================
+   LOGGING, RESET & MODALS
+   ========================================================================= */
+function logSession(type, count, duration) {
+  const key = todayKey();
+  state.history.unshift({ type, count, duration, date: key, ts: Date.now() });
+  if (state.history.length > 80) state.history.pop();
+  state.daily[key] = (state.daily[key] || 0) + 1;
+  saveState();
+}
+
+function resetPool(poolKey) {
+  state.used[poolKey] = [];
+  saveState();
+  if (poolKey === 'wat') updateWatSetupUI();
+  else if (poolKey === 'sct_en' || poolKey === 'sct_ur') updateSctSetupUI();
+  else if (poolKey === 'tat') updateTatSetupUI();
+  else if (poolKey === 'pointer') updatePtrSetupUI();
+  else if (poolKey === 'topic_en' || poolKey === 'topic_ur') updateTopicSetupUI();
+  else if (poolKey === 'srt') updateSrtSetupUI();
+  updateHomeUI();
+}
+
+function clearAllProgress() {
+  if (!confirm('Saari progress aur used content history reset karni hai?')) return;
+  state = defaultState();
+  saveState();
+  renderProgress();
+  updateHomeUI();
+}
+
+function showSummary(title, desc) {
+  document.getElementById('sumTitle').textContent = title;
+  document.getElementById('sumDesc').textContent = desc;
+  document.getElementById('summaryModal').classList.add('open');
+}
+
+function closeSummary(dest) {
+  document.getElementById('summaryModal').classList.remove('open');
+  if (dest === 'home') {
+    goHome();
+  } else {
+    navigate(dest, { replace: true });
+  }
+}
+
+/* =========================================================================
+   GITHUB-STYLE PROGRESS RENDERER
+   ========================================================================= */
+function getTypeColor(type) {
+  if (type === 'WAT') return '#34d399';
+  if (type === 'SCT-EN') return '#38bdf8';
+  if (type === 'SCT-UR') return '#a78bfa';
+  if (type === 'TAT') return '#22d3ee';
+  if (type === 'POINTER') return '#f472b6';
+  if (type === 'TOPIC-EN' || type === 'TOPIC-UR') return '#fb923c';
+  if (type === 'SRT') return '#818cf8';
+  return '#34d399';
+}
+
+let progressVersion = 0;
+let lastRenderedProgressVersion = -1;
+let lastProgressDay = '';
+let heatmapCells = null;
+
+function renderProgress() {
+  const today = todayKey();
+  if (lastRenderedProgressVersion === progressVersion && lastProgressDay === today) {
+    if (historyExpanded) {
+      historyExpanded = false;
+      renderHistory();
+    }
+    return;
+  }
+  lastRenderedProgressVersion = progressVersion;
+  lastProgressDay = today;
+
+  const totalTests = state.history.length;
+  const totalItems = state.history.reduce((sum, h) => sum + h.count, 0);
+  const totalBank =
+    TAT_IMAGE_COUNT +
+    WAT_WORDS.length +
+    SCT_ENGLISH.length +
+    SCT_URDU.length +
+    POINTER_STORIES.length +
+    TOPIC_ENGLISH.length +
+    TOPIC_URDU.length +
+    SRT_SITUATIONS.length;
+  const totalUsed =
+    state.used.tat.length +
+    state.used.wat.length +
+    state.used.sct_en.length +
+    state.used.sct_ur.length +
+    state.used.pointer.length +
+    state.used.topic_en.length +
+    state.used.topic_ur.length +
+    state.used.srt.length;
+  const bankPct = Math.round((totalUsed / totalBank) * 100);
+
+  document.getElementById('statTests').textContent = totalTests;
+  document.getElementById('statItems').textContent = totalItems;
+  document.getElementById('statStreak').textContent = `${calculateStreak()}d`;
+  document.getElementById('statBankPct').textContent = `${bankPct}%`;
+
+  let watItems = 0, enItems = 0, urItems = 0, tatItems = 0, ptrItems = 0, topicItems = 0, srtItems = 0;
+  state.history.forEach(h => {
+    if (h.type === 'WAT') watItems += h.count;
+    else if (h.type === 'SCT-EN') enItems += h.count;
+    else if (h.type === 'SCT-UR') urItems += h.count;
+    else if (h.type === 'TAT') tatItems += h.count;
+    else if (h.type === 'POINTER') ptrItems += h.count;
+    else if (h.type === 'TOPIC-EN' || h.type === 'TOPIC-UR') topicItems += h.count;
+    else if (h.type === 'SRT') srtItems += h.count;
+  });
+
+  if (totalItems > 0) {
+    const pW = Math.round((watItems / totalItems) * 100);
+    const pE = Math.round((enItems / totalItems) * 100);
+    const pU = Math.round((urItems / totalItems) * 100);
+    const pA = Math.round((tatItems / totalItems) * 100);
+    const pP = Math.round((ptrItems / totalItems) * 100);
+    const pT = Math.round((topicItems / totalItems) * 100);
+    const pS = Math.max(0, 100 - pW - pE - pU - pA - pP - pT);
+
+    document.getElementById('segWat').style.width = `${pW}%`;
+    document.getElementById('segEn').style.width = `${pE}%`;
+    document.getElementById('segUr').style.width = `${pU}%`;
+    document.getElementById('segTat').style.width = `${pA}%`;
+    document.getElementById('segPtr').style.width = `${pP}%`;
+    document.getElementById('segTopic').style.width = `${pT}%`;
+    document.getElementById('segSrt').style.width = `${pS}%`;
+
+    document.getElementById('legWat').textContent = `${pW}%`;
+    document.getElementById('legEn').textContent = `${pE}%`;
+    document.getElementById('legUr').textContent = `${pU}%`;
+    document.getElementById('legTat').textContent = `${pA}%`;
+    document.getElementById('legPtr').textContent = `${pP}%`;
+    document.getElementById('legTopic').textContent = `${pT}%`;
+    document.getElementById('legSrt').textContent = `${pS}%`;
+  } else {
+    document.getElementById('segWat').style.width = '14%';
+    document.getElementById('segEn').style.width = '14%';
+    document.getElementById('segUr').style.width = '14%';
+    document.getElementById('segTat').style.width = '14%';
+    document.getElementById('segPtr').style.width = '14%';
+    document.getElementById('segTopic').style.width = '15%';
+    document.getElementById('segSrt').style.width = '15%';
+
+    document.getElementById('legWat').textContent = '0%';
+    document.getElementById('legEn').textContent = '0%';
+    document.getElementById('legUr').textContent = '0%';
+    document.getElementById('legTat').textContent = '0%';
+    document.getElementById('legPtr').textContent = '0%';
+    document.getElementById('legTopic').textContent = '0%';
+    document.getElementById('legSrt').textContent = '0%';
+  }
+
+  const setCov = (idText, idBar, used, total) => {
+    document.getElementById(idText).textContent = `${used} / ${total}`;
+    document.getElementById(idBar).style.width = `${Math.round((used / total) * 100)}%`;
+  };
+  setCov('covWatText', 'covWatBar', state.used.wat.length, WAT_WORDS.length);
+  setCov('covEnText', 'covEnBar', state.used.sct_en.length, SCT_ENGLISH.length);
+  setCov('covUrText', 'covUrBar', state.used.sct_ur.length, SCT_URDU.length);
+  setCov('covTatText', 'covTatBar', state.used.tat.length, TAT_IMAGE_COUNT);
+  setCov('covPtrText', 'covPtrBar', state.used.pointer.length, POINTER_STORIES.length);
+  setCov('covTopicEnText', 'covTopicEnBar', state.used.topic_en.length, TOPIC_ENGLISH.length);
+  setCov('covTopicUrText', 'covTopicUrBar', state.used.topic_ur.length, TOPIC_URDU.length);
+  setCov('covSrtText', 'covSrtBar', state.used.srt.length, SRT_SITUATIONS.length);
+
+  const grid = document.getElementById('heatmapGrid');
+  const days = 112;
+  if (!heatmapCells) {
+    const frag = document.createDocumentFragment();
+    heatmapCells = [];
+    for (let i = 0; i < days; i++) {
+      const cell = document.createElement('div');
+      cell.className = 'hm-cell';
+      heatmapCells.push(cell);
+      frag.appendChild(cell);
+    }
+    grid.innerHTML = '';
+    grid.appendChild(frag);
+  }
+  const now = new Date();
+  let totalInWindow = 0;
+
+  for (let i = 0; i < days; i++) {
+    const d = new Date(now);
+    d.setDate(now.getDate() - (days - 1 - i));
+    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const c = state.daily[key] || 0;
+    totalInWindow += c;
+
+    const cell = heatmapCells[i];
+    cell.className = c >= 4 ? 'hm-cell hm-l4' : c === 3 ? 'hm-cell hm-l3' : c === 2 ? 'hm-cell hm-l2' : c === 1 ? 'hm-cell hm-l1' : 'hm-cell';
+    cell.title = `${key}: ${c} test(s)`;
+  }
+  document.getElementById('hmSummary').textContent = `${totalInWindow} tests in 16 weeks`;
+
+  historyExpanded = false;
+  renderHistory();
+}
+
+const HISTORY_PREVIEW = 5;
+let historyExpanded = false;
+
+function renderHistory() {
+  const histEl = document.getElementById('historyList');
+  const moreBtn = document.getElementById('historyMoreBtn');
+  const total = state.history.length;
+
+  if (total === 0) {
+    histEl.innerHTML = `<div style="color:var(--muted);font-size:0.84rem;padding:8px 0">Abhi tak koi test complete nahi hua.</div>`;
+    moreBtn.style.display = 'none';
+    return;
+  }
+
+  const items = historyExpanded ? state.history : state.history.slice(0, HISTORY_PREVIEW);
+  histEl.innerHTML = items.map(h => `
+      <div class="history-item">
+        <div>
+          <strong style="color:${getTypeColor(h.type)}">${h.type}</strong>
+          <span style="color:var(--muted)"> · ${h.count} items · ${h.duration}</span>
+        </div>
+        <span style="color:var(--muted);font-size:0.76rem">${h.date}</span>
+      </div>
+    `).join('');
+
+  if (total > HISTORY_PREVIEW) {
+    moreBtn.style.display = 'flex';
+    moreBtn.textContent = historyExpanded ? 'Show Less' : `View More (${total - HISTORY_PREVIEW})`;
+  } else {
+    moreBtn.style.display = 'none';
+  }
+}
+
+function toggleHistory() {
+  historyExpanded = !historyExpanded;
+  renderHistory();
+  if (!historyExpanded) {
+    document.getElementById('historyList').closest('.card').scrollIntoView({ block: 'nearest' });
+  }
+}
+
+// ---------- Copy helpers (WAT words / SCT sentences) ----------
+function copyTextToClipboard(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text);
+  }
+  return new Promise((resolve, reject) => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    ok ? resolve() : reject(new Error('copy failed'));
+  });
+}
+
+function flashCopyState(btn, ok) {
+  const label = btn.querySelector('.copy-label');
+  if (!btn.dataset.label) btn.dataset.label = label.textContent;
+  label.textContent = ok ? 'Copied ✓' : 'Copy failed';
+  btn.classList.toggle('done', ok);
+  clearTimeout(btn._copyTimer);
+  btn._copyTimer = setTimeout(() => {
+    label.textContent = btn.dataset.label;
+    btn.classList.remove('done');
+  }, 1800);
+}
+
+function copyWatWords(btn) {
+  const text = watQueue.map((idx, i) => `${i + 1}. ${WAT_WORDS[idx]}`).join('\n');
+  copyTextToClipboard(text).then(() => flashCopyState(btn, true)).catch(() => flashCopyState(btn, false));
+}
+
+function copySctSentences(btn) {
+  const bank = sctLang === 'en' ? SCT_ENGLISH : SCT_URDU;
+  const text = sctQueue.map((idx, i) => `${i + 1}. ${bank[idx]}`).join('\n');
+  copyTextToClipboard(text).then(() => flashCopyState(btn, true)).catch(() => flashCopyState(btn, false));
+}
+
+const MINI_COPY_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="3"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+const MINI_CHECK_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+
+function copyQueueItems(btn, kind) {
+  const list = kind === 'ptr'
+    ? ptrQueue.map(i => POINTER_STORIES[i])
+    : srtQueue.map(i => SRT_SITUATIONS[i]);
+  copyTextToClipboard(list.join('\n'))
+    .then(() => flashMiniCopy(btn, true))
+    .catch(() => flashMiniCopy(btn, false));
+}
+
+function flashMiniCopy(btn, ok) {
+  btn.innerHTML = ok ? MINI_CHECK_ICON : MINI_COPY_ICON;
+  btn.classList.toggle('done', ok);
+  btn.classList.toggle('fail', !ok);
+  clearTimeout(btn._copyTimer);
+  btn._copyTimer = setTimeout(() => {
+    btn.innerHTML = MINI_COPY_ICON;
+    btn.classList.remove('done', 'fail');
+  }, 1600);
+}
+
+/* TAT: copy picture to clipboard (preferred) or save/share without leaving the test */
+function tatImageToPngBlob(img) {
+  return new Promise((resolve, reject) => {
+    try {
+      const c = document.createElement('canvas');
+      c.width = img.naturalWidth;
+      c.height = img.naturalHeight;
+      c.getContext('2d').drawImage(img, 0, 0);
+      c.toBlob(b => (b ? resolve(b) : reject(new Error('blob'))), 'image/png');
+    } catch (e) {
+      reject(e);
+    }
+  });
+}
+
+function tatLoadBlobViaXHR(src) {
+  return new Promise((resolve, reject) => {
+    try {
+      const xhr = new XMLHttpRequest();
+      xhr.open('GET', src, true);
+      xhr.responseType = 'blob';
+      xhr.onload = () => (xhr.response && xhr.response.size > 0 ? resolve(xhr.response) : reject(new Error('empty')));
+      xhr.onerror = () => reject(new Error('xhr'));
+      xhr.send();
+    } catch (e) {
+      reject(e);
+    }
+  });
+}
+
+function tatDownloadBlob(blob, filename, inWebView) {
+  const dlBlob = inWebView ? new Blob([blob], { type: 'application/octet-stream' }) : blob;
+  const url = URL.createObjectURL(dlBlob);
+  if (inWebView) {
+    const iframe = document.createElement('iframe');
+    iframe.style.display = 'none';
+    document.body.appendChild(iframe);
+    const doc = iframe.contentDocument || iframe.contentWindow.document;
+    const a = doc.createElement('a');
+    a.href = url;
+    a.download = filename;
+    doc.body.appendChild(a);
+    a.click();
+    setTimeout(() => { iframe.remove(); URL.revokeObjectURL(url); }, 3000);
+  } else {
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 3000);
+  }
+}
+
+function flashTatSave(btn, text, ok) {
+  btn.querySelector('.lbl').textContent = text;
+  btn.classList.add('show');
+  btn.classList.toggle('fail', !ok);
+  clearTimeout(btn._t);
+  btn._t = setTimeout(() => btn.classList.remove('show', 'fail'), 1800);
+}
+
+async function saveTatImage(btn) {
+  const img = document.getElementById('tatImage');
+  if (!img.complete || !img.naturalWidth) { flashTatSave(btn, 'Not ready', false); return; }
+
+  const src = img.currentSrc || img.src;
+  const rawName = decodeURIComponent((src.split('?')[0].split('/').pop() || 'tat-picture').replace(/\.[^.]+$/, ''));
+  const filename = `${rawName}.png`;
+  const isWebView = /; wv\)/i.test(navigator.userAgent) || location.protocol === 'file:';
+
+  let imgBlob = null;
+  try { imgBlob = await tatImageToPngBlob(img); } catch (e) {}
+  if (!imgBlob) { try { imgBlob = await tatLoadBlobViaXHR(src); } catch (e) {} }
+  if (!imgBlob) { try { const r = await fetch(src); if (r.ok) imgBlob = await r.blob(); } catch (e) {} }
+
+  if (imgBlob && navigator.clipboard && window.ClipboardItem && window.isSecureContext) {
+    try {
+      const clipBlob = imgBlob.type === 'image/png' ? imgBlob : await tatImageToPngBlob(img).catch(() => imgBlob);
+      await navigator.clipboard.write([new ClipboardItem({ [clipBlob.type || 'image/png']: clipBlob })]);
+      flashTatSave(btn, 'Copied ✓', true);
+      return;
+    } catch (e) {}
+  }
+
+  if (imgBlob && navigator.share && navigator.canShare) {
+    try {
+      const ext = (imgBlob.type || '').includes('jpeg') ? 'jpg' : 'png';
+      const file = new File([imgBlob], `${rawName}.${ext}`, { type: imgBlob.type || 'image/png' });
+      if (navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file] });
+        flashTatSave(btn, 'Shared ✓', true);
+        return;
+      }
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;
+    }
+  }
+
+  if (imgBlob) {
+    try {
+      tatDownloadBlob(imgBlob, filename, isWebView);
+      flashTatSave(btn, 'Saved ✓', true);
+      return;
+    } catch (e) {}
+  }
+
+  flashTatSave(btn, 'APK blocked', false);
+}
+
+// Init
+updateHomeUI();
+if ('requestIdleCallback' in window) {
+  requestIdleCallback(() => renderProgress());
+} else {
+  setTimeout(() => renderProgress(), 200);
+}
+</script>
+</body>
+</html>
