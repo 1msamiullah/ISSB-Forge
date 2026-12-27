@@ -1501,6 +1501,500 @@
   .tat-save.show { padding: 0 9px; }
   .tat-save.show .lbl { display: inline; }
   .tat-save.fail { color: var(--danger); border-color: rgba(248, 113, 113, 0.55); }
+
+  /* ===== OPI (PERSONALITY TEST) ===== */
+  .module-tile.t-opi { --tc: 251, 113, 133; }
+  .tile-icon.opi { background: rgba(251, 113, 133, 0.14); color: #fb7185; }
+  .gh-seg.opi { background: #fb7185; }
+
+  .opi-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+    margin-bottom: 14px;
+  }
+
+  .opi-info-box {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 11px 8px;
+    text-align: center;
+  }
+
+  .opi-info-box strong {
+    display: block;
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.2;
+  }
+
+  .opi-info-box span {
+    font-size: 0.72rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .opi-tip-note {
+    background: rgba(251, 113, 133, 0.08);
+    border: 1px solid rgba(251, 113, 133, 0.24);
+    border-radius: 13px;
+    padding: 10px 12px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.45;
+    margin-bottom: 16px;
+  }
+
+  .opi-tip-note strong { color: #fb7185; }
+
+  /* OPI Active Stage (compact, fits phone screen) */
+  .opi-stage {
+    background: linear-gradient(180deg, #171016 0%, #0b0f14 100%);
+    border: 1px solid var(--border-strong);
+    border-radius: 26px;
+    padding: 16px 15px 18px;
+  }
+
+  .opi-last-banner {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    background: rgba(251, 191, 36, 0.12);
+    border: 1px solid rgba(251, 191, 36, 0.34);
+    color: var(--warn);
+    padding: 8px 11px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    line-height: 1.35;
+  }
+
+  .opi-last-banner.show { display: flex; }
+
+  .opi-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .opi-counter {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #fb7185;
+    letter-spacing: 0.01em;
+  }
+
+  .opi-timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    padding: 5px 12px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+  }
+
+  .opi-timer-pill.alert {
+    background: rgba(248, 113, 113, 0.16);
+    border-color: rgba(248, 113, 113, 0.45);
+    color: var(--danger);
+  }
+
+  .opi-timer-pill.paused { color: var(--muted); }
+
+  .opi-q-box {
+    background: rgba(15, 19, 24, 0.9);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 14px 14px 15px;
+    margin-bottom: 12px;
+  }
+
+  .opi-trait-pill {
+    display: inline-block;
+    font-size: 0.67rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #fb7185;
+    background: rgba(251, 113, 133, 0.12);
+    border: 1px solid rgba(251, 113, 133, 0.28);
+    padding: 2px 9px;
+    border-radius: var(--radius-pill);
+    margin-bottom: 8px;
+  }
+
+  .opi-q-text {
+    font-size: 0.97rem;
+    font-weight: 700;
+    line-height: 1.44;
+    color: #ffffff;
+    min-height: 44px;
+    animation: popWord 0.1s ease-out;
+  }
+
+  .opi-options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+
+  .opi-opt-row {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 13px;
+    background: #0b0f14;
+    color: var(--text);
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    text-align: left;
+    touch-action: manipulation;
+    transition: background 0.15s, border-color 0.15s, transform 0.14s var(--ease-out);
+  }
+
+  .opi-opt-row:active { transform: scale(0.985); }
+
+  .opi-opt-lbl {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--surface-2);
+    color: var(--muted);
+    display: grid;
+    place-items: center;
+    font-size: 0.74rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .opi-opt-row.selected {
+    background: rgba(251, 113, 133, 0.15);
+    border-color: #fb7185;
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(251, 113, 133, 0.18);
+  }
+
+  .opi-opt-row.selected .opi-opt-lbl {
+    background: #fb7185;
+    color: #1f050b;
+  }
+
+  .opi-nav-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .opi-nav-btn {
+    padding: 11px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    transition: transform 0.15s var(--ease-out), opacity 0.15s;
+  }
+
+  .opi-nav-btn:active { transform: scale(0.97); }
+  .opi-nav-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .opi-nav-btn.primary {
+    background: #fb7185;
+    border-color: #fb7185;
+    color: #1f050b;
+  }
+
+  .opi-submit-btn {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-strong);
+    background: #06080b;
+    color: var(--text);
+    font-size: 0.86rem;
+    font-weight: 800;
+    cursor: pointer;
+    margin-bottom: 10px;
+    transition: transform 0.15s var(--ease-out), border-color 0.15s;
+  }
+
+  .opi-submit-btn:active { transform: scale(0.98); }
+
+  /* Collapsible Question Navigator */
+  .opi-navigator {
+    background: rgba(7, 9, 12, 0.85);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .opi-nav-toggle {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 10px 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .opi-nav-grid {
+    display: none;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    padding: 0 10px 10px;
+  }
+
+  .opi-navigator.open .opi-nav-grid { display: grid; }
+
+  .opi-dot {
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+
+  .opi-dot.answered {
+    background: rgba(52, 211, 153, 0.16);
+    border-color: rgba(52, 211, 153, 0.55);
+    color: var(--accent);
+  }
+
+  .opi-dot.current {
+    border: 2px solid #fb7185;
+    color: #fb7185;
+    background: rgba(251, 113, 133, 0.14);
+  }
+
+  /* OPI Submit Confirmation Modal Pills */
+  .opi-modal-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 14px 0 18px;
+  }
+
+  .opi-modal-pill {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 8px;
+  }
+
+  .opi-modal-pill strong {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: var(--text);
+  }
+
+  .opi-modal-pill.rem strong { color: var(--danger); }
+  .opi-modal-pill span { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+
+  /* OPI Result Screen */
+  .opi-result-hero {
+    background: linear-gradient(180deg, #1b1116 0%, #0d1216 65%, #0a0d11 100%);
+    border: 1px solid rgba(251, 113, 133, 0.28);
+    border-radius: 26px;
+    padding: 20px 16px;
+    text-align: center;
+    margin-bottom: 14px;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
+  }
+
+  .opi-ring-wrap {
+    position: relative;
+    width: 138px;
+    height: 138px;
+    margin: 0 auto 12px;
+    display: grid;
+    place-items: center;
+  }
+
+  .opi-ring-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+
+  .opi-ring-bg { fill: none; stroke: rgba(255, 255, 255, 0.08); stroke-width: 10; }
+  .opi-ring-fg { fill: none; stroke: var(--accent); stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset 0.55s var(--ease-out); }
+
+  .opi-score-pct { font-size: 2rem; font-weight: 900; line-height: 1; letter-spacing: -0.03em; }
+  .opi-score-sub { font-size: 0.68rem; color: var(--muted); font-weight: 700; margin-top: 3px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  .opi-verdict-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 13px;
+    border-radius: var(--radius-pill);
+    font-size: 0.78rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .opi-pool-notice {
+    display: none;
+    background: rgba(251, 191, 36, 0.12);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    color: var(--warn);
+    border-radius: 12px;
+    padding: 8px 11px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-top: 10px;
+  }
+
+  .opi-pool-notice.show { display: block; }
+
+  .opi-mini-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+    margin-top: 14px;
+  }
+
+  .opi-mini-box {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 9px 4px;
+  }
+
+  .opi-mini-val { font-size: 1.08rem; font-weight: 900; line-height: 1.1; }
+  .opi-mini-lbl { font-size: 0.64rem; color: var(--muted); font-weight: 600; margin-top: 3px; }
+
+  .opi-strength-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 4px;
+  }
+
+  .opi-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(52, 211, 153, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.32);
+    color: var(--accent);
+    padding: 5px 10px;
+    border-radius: var(--radius-pill);
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+
+  .opi-improve-item {
+    background: rgba(248, 113, 113, 0.07);
+    border: 1px solid rgba(248, 113, 113, 0.25);
+    border-radius: 13px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+  }
+
+  .opi-improve-item:last-child { margin-bottom: 0; }
+  .opi-improve-item.mid {
+    background: rgba(251, 191, 36, 0.07);
+    border-color: rgba(251, 191, 36, 0.28);
+  }
+  .opi-improve-item.good {
+    background: rgba(52, 211, 153, 0.07);
+    border-color: rgba(52, 211, 153, 0.28);
+  }
+
+  .opi-improve-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.84rem;
+    font-weight: 800;
+    margin-bottom: 3px;
+  }
+
+  .opi-improve-tip {
+    font-size: 0.76rem;
+    color: var(--muted);
+    line-height: 1.44;
+  }
+
+  .opi-review-item {
+    border-left: 3px solid var(--accent);
+    background: rgba(255, 255, 255, 0.025);
+    border-radius: 10px;
+    padding: 9px 11px;
+    margin-bottom: 8px;
+    font-size: 0.8rem;
+  }
+
+  .opi-review-item.warn { border-left-color: var(--warn); }
+  .opi-review-item.bad { border-left-color: var(--danger); }
+  .opi-review-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin-top: 5px;
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  /* Double-Back Exit Toast */
+  .exit-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    z-index: 200;
+    transform: translateX(-50%) translateY(16px);
+    background: rgba(15, 19, 24, 0.96);
+    color: var(--text);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: var(--radius-pill);
+    padding: 10px 18px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.18s var(--ease-out), transform 0.2s var(--ease-out), visibility 0s linear 0.2s;
+  }
+
+  .exit-toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+    transition-delay: 0s;
+  }
 </style>
 </head>
 <body>
@@ -1556,6 +2050,10 @@
     <button class="menu-item" onclick="menuNavigate('srt-setup')">
       <span class="left">🧭 Situation Reaction</span>
       <span class="menu-badge" id="menuSrtRem">0 left</span>
+    </button>
+    <button class="menu-item" onclick="menuNavigate('opi-setup')">
+      <span class="left">🧠 OPI Personality</span>
+      <span class="menu-badge" id="menuOpiRem">0 left</span>
     </button>
     <button class="menu-item" onclick="menuNavigate('progress')">
       <span class="left">📊 Progress & Heatmap</span>
@@ -1678,19 +2176,18 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8b98a5" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
         </div>
 
-        <!-- YAHAN APNA LINK ADD KARO (href ke andar) -->
-        <a class="module-tile t-combine" href="https://www.examitics.com/issb-1" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+        <div class="module-tile t-opi" onclick="navigate('opi-setup')">
           <div class="tile-left">
-            <div class="tile-icon combine">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            <div class="tile-icon opi">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg>
             </div>
             <div>
-              <div class="tile-title">Combine Tests</div>
-              <div class="tile-sub">All tests in one place · External link</div>
+              <div class="tile-title">OPI Test Personality</div>
+              <div class="tile-sub" id="cardOpiSub">10 min · 30 random MCQs · 600 statements</div>
             </div>
           </div>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8b98a5" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
-        </a>
+        </div>
 
         <div class="module-tile t-prog" onclick="navigate('progress')">
           <div class="tile-left">
@@ -1714,6 +2211,7 @@
         <button class="dock-btn" onclick="navigate('pointer-setup')">Pointer</button>
         <button class="dock-btn" onclick="navigate('srt-setup')">SRT</button>
         <button class="dock-btn" onclick="navigate('topic-setup')">Topic</button>
+        <button class="dock-btn" onclick="navigate('opi-setup')">OPI</button>
         <button class="dock-btn" onclick="navigate('progress')">Progress</button>
       </div>
     </div>
@@ -2170,6 +2668,161 @@
     </div>
   </section>
 
+  <!-- ================= OPI (PERSONALITY TEST) SETUP VIEW ================= -->
+  <section id="view-opi-setup" class="view">
+    <div class="view-header">
+      <button class="back-btn" onclick="goBack()">← Back</button>
+      <span id="opiLastRoundSetup" class="last-round-pill" style="display:none">🔥 Last Round</span>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">OPI Personality Test</h2>
+      <p class="section-sub">Officer Personality Inventory practice — evaluates consistency, discipline, honesty, stress control, teamwork, and leadership.</p>
+
+      <div class="opi-info-grid">
+        <div class="opi-info-box"><strong>30</strong><span>Random MCQs</span></div>
+        <div class="opi-info-box"><strong>10:00</strong><span>Time Limit</span></div>
+        <div class="opi-info-box"><strong>5-Point</strong><span>Agree Scale</span></div>
+        <div class="opi-info-box"><strong>Instant</strong><span>Trait Report</span></div>
+      </div>
+
+      <div class="pool-banner">
+        <span id="opiPoolInfo">Fresh statements: 0 / 600</span>
+        <button class="small-btn" id="opiResetBtn" style="display:none" onclick="resetPool('opi')">Reset Pool</button>
+      </div>
+
+      <div class="opi-tip-note">
+        <strong>Tip:</strong> Real OPI test ki tarah honest aur consistent answers dein. Negative statements ko dhyan se parh kar mark karein.
+      </div>
+
+      <button class="btn-primary" style="background:#fb7185;color:#1f050b" id="opiStartBtn" onclick="startOpiTest(false)">
+        Start OPI Test →
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= OPI (PERSONALITY TEST) ACTIVE VIEW ================= -->
+  <section id="view-opi-active" class="view">
+    <div class="opi-stage">
+      <div class="opi-last-banner" id="opiLastBanner">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span id="opiLastBannerText">Final Unseen Batch — Is session ke baad saare statements complete ho jayenge.</span>
+      </div>
+
+      <div class="opi-top-row">
+        <span class="opi-counter" id="opiCounterText">Question 1 of 30</span>
+        <div style="display:flex;align-items:center;gap:6px">
+          <button class="pill-ghost" style="width:32px;height:32px" id="opiPauseBtn" onclick="toggleOpiPause()" aria-label="Pause"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.3"/><rect x="14" y="5" width="4" height="14" rx="1.3"/></svg></button>
+          <div class="opi-timer-pill" id="opiTimerBox">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span id="opiClockDisplay">10:00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="wat-progress-track" style="margin-bottom:12px">
+        <div class="wat-progress-fill" id="opiProgressBar" style="background:#fb7185;transform:scaleX(0)"></div>
+      </div>
+
+      <div class="opi-q-box">
+        <span class="opi-trait-pill" id="opiTraitTag">Discipline</span>
+        <div class="opi-q-text" id="opiQuestionText">Loading statement...</div>
+      </div>
+
+      <div class="opi-options-list" id="opiOptionsList"></div>
+
+      <div class="opi-nav-row">
+        <button type="button" class="opi-nav-btn" id="opiBtnPrev" onclick="navigateOpi(-1)">← Previous</button>
+        <button type="button" class="opi-nav-btn primary" id="opiBtnNext" onclick="navigateOpi(1)">Next →</button>
+      </div>
+
+      <button type="button" class="opi-submit-btn" onclick="attemptOpiSubmit()">Submit Test</button>
+
+      <div class="opi-navigator" id="opiNavigator">
+        <button type="button" class="opi-nav-toggle" onclick="toggleOpiNavigator()">
+          <span id="opiNavSummary">☷ Question Navigator (0/30 answered)</span>
+          <span id="opiNavArrow">⌄</span>
+        </button>
+        <div class="opi-nav-grid" id="opiNavGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= OPI (PERSONALITY TEST) RESULT VIEW ================= -->
+  <section id="view-opi-result" class="view">
+    <div class="view-header">
+      <button class="back-btn" onclick="goHome()">← Home</button>
+      <span class="menu-badge" style="background:rgba(251,113,133,0.16);color:#fb7185">OPI Report</span>
+    </div>
+
+    <div class="opi-result-hero">
+      <div class="opi-ring-wrap">
+        <svg class="opi-ring-svg" viewBox="0 0 140 140">
+          <circle class="opi-ring-bg" cx="70" cy="70" r="58"></circle>
+          <circle class="opi-ring-fg" id="opiScoreRing" cx="70" cy="70" r="58" stroke-dasharray="364.42" stroke-dashoffset="364.42"></circle>
+        </svg>
+        <div>
+          <div class="opi-score-pct" id="opiScorePct">0%</div>
+          <div class="opi-score-sub">Alignment</div>
+        </div>
+      </div>
+      <div class="opi-verdict-badge" id="opiVerdictBadge">Balanced Profile</div>
+      <p style="font-size:0.82rem;color:var(--muted);line-height:1.48" id="opiVerdictDesc"></p>
+
+      <div class="opi-pool-notice" id="opiPoolCompleteNotice">
+        🎉 Aapne OPI pool ke saare 600 statements complete kar liye hain! Ab naya cycle shuru ho chuka hai.
+      </div>
+
+      <div class="opi-mini-stats">
+        <div class="opi-mini-box">
+          <div class="opi-mini-val" style="color:var(--accent)" id="opiStatExact">0</div>
+          <div class="opi-mini-lbl">Balanced</div>
+        </div>
+        <div class="opi-mini-box">
+          <div class="opi-mini-val" style="color:var(--warn)" id="opiStatClose">0</div>
+          <div class="opi-mini-lbl">Close</div>
+        </div>
+        <div class="opi-mini-box">
+          <div class="opi-mini-val" style="color:var(--danger)" id="opiStatWeak">0</div>
+          <div class="opi-mini-lbl">Weak</div>
+        </div>
+        <div class="opi-mini-box">
+          <div class="opi-mini-val" style="color:var(--secondary)" id="opiStatTime">0m</div>
+          <div class="opi-mini-lbl">Time</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="opiStrengthsCard">
+      <strong style="font-size:0.92rem;display:block;margin-bottom:10px;color:var(--accent)">✓ What's Good (Strengths)</strong>
+      <div class="opi-strength-chips" id="opiStrengthsList"></div>
+    </div>
+
+    <div class="card">
+      <strong style="font-size:0.92rem;display:block;margin-bottom:10px" id="opiImproveTitle">Areas to Improve</strong>
+      <div id="opiImproveList"></div>
+    </div>
+
+    <div class="card">
+      <strong style="font-size:0.92rem;display:block;margin-bottom:12px">Trait-Wise Breakdown</strong>
+      <div id="opiTraitBars"></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <strong style="font-size:0.92rem">Review Answers</strong>
+        <button class="small-btn" id="opiReviewToggleBtn" onclick="toggleOpiReview()">Show All 30</button>
+      </div>
+      <div id="opiReviewList" style="display:none;margin-top:12px"></div>
+    </div>
+
+    <div class="btn-stack" style="margin-top:14px">
+      <button class="btn-primary" style="background:#fb7185;color:#1f050b" onclick="startOpiTest(true)">Start New OPI Test (30 New MCQs)</button>
+      <button class="btn-secondary" onclick="navigate('progress', { replace: true })">View Full Progress</button>
+      <button class="btn-secondary" onclick="goHome()">Back to Home</button>
+    </div>
+  </section>
+
   <!-- ================= PROGRESS VIEW ================= -->
   <section id="view-progress" class="view">
     <div class="view-header">
@@ -2230,6 +2883,7 @@
         <div class="gh-seg ptr" id="segPtr" style="width:14%"></div>
         <div class="gh-seg topic" id="segTopic" style="width:15%"></div>
         <div class="gh-seg srt" id="segSrt" style="width:15%"></div>
+        <div class="gh-seg opi" id="segOpi" style="width:12%"></div>
       </div>
       <div class="gh-legend">
         <div class="gh-legend-item"><span class="dot" style="background:#34d399"></span> WAT <strong style="color:var(--text)" id="legWat">0%</strong></div>
@@ -2239,6 +2893,7 @@
         <div class="gh-legend-item"><span class="dot" style="background:#f472b6"></span> Pointer <strong style="color:var(--text)" id="legPtr">0%</strong></div>
         <div class="gh-legend-item"><span class="dot" style="background:#fb923c"></span> Topic <strong style="color:var(--text)" id="legTopic">0%</strong></div>
         <div class="gh-legend-item"><span class="dot" style="background:#818cf8"></span> SRT <strong style="color:var(--text)" id="legSrt">0%</strong></div>
+        <div class="gh-legend-item"><span class="dot" style="background:#fb7185"></span> OPI <strong style="color:var(--text)" id="legOpi">0%</strong></div>
       </div>
     </div>
 
@@ -2301,6 +2956,13 @@
         </div>
         <div class="mini-track"><div class="mini-fill" id="covSrtBar" style="background:#818cf8;width:0%"></div></div>
       </div>
+      <div class="pool-item">
+        <div class="pool-head">
+          <span>OPI Personality</span>
+          <span style="color:var(--muted)" id="covOpiText">0 / 0</span>
+        </div>
+        <div class="mini-track"><div class="mini-fill" id="covOpiBar" style="background:#fb7185;width:0%"></div></div>
+      </div>
     </div>
 
     <!-- Recent History -->
@@ -2325,6 +2987,32 @@
     <div style="font-size:0.84rem;color:var(--muted)">Test starting automatically...</div>
   </div>
 </div>
+
+<!-- OPI Submit Confirmation Modal -->
+<div class="modal-backdrop" id="opiSubmitModal" onclick="if(event.target.id==='opiSubmitModal') closeOpiSubmitModal()">
+  <div class="modal-box">
+    <div style="font-size:2.1rem;margin-bottom:6px">⚠️</div>
+    <h3 style="font-size:1.25rem;font-weight:900;margin-bottom:6px">Submit OPI Test?</h3>
+    <p style="font-size:0.84rem;color:var(--muted);line-height:1.45">Abhi aapke kuch MCQs baqi hain. Kya aap sach me test submit karna chahte hain?</p>
+    <div class="opi-modal-stats">
+      <div class="opi-modal-pill">
+        <strong id="opiModalAttempted">0</strong>
+        <span>Attempted</span>
+      </div>
+      <div class="opi-modal-pill rem">
+        <strong id="opiModalRemaining">0</strong>
+        <span>Remaining</span>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <button class="btn-secondary" style="padding:12px" onclick="closeOpiSubmitModal()">Resume</button>
+      <button class="btn-primary" style="padding:12px;background:var(--danger);color:#ffffff" onclick="confirmOpiSubmit()">Submit Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- Double-Back Exit Toast -->
+<div id="exitToast" class="exit-toast" role="status" aria-live="polite">Press back again to exit</div>
 
 <!-- Completion Summary Modal -->
 <div class="modal-backdrop" id="summaryModal">
@@ -2411,7 +3099,7 @@ let srtCompletedCount = 0;
 
 function defaultState() {
   return {
-    used: { wat: [], sct_en: [], sct_ur: [], tat: [], pointer: [], topic_en: [], topic_ur: [], srt: [] },
+    used: { wat: [], sct_en: [], sct_ur: [], tat: [], pointer: [], topic_en: [], topic_ur: [], srt: [], opi: [] },
     history: [],
     daily: {}
   };
@@ -2431,7 +3119,8 @@ function loadState() {
         pointer: parsed.used?.pointer || [],
         topic_en: parsed.used?.topic_en || [],
         topic_ur: parsed.used?.topic_ur || [],
-        srt: parsed.used?.srt || []
+        srt: parsed.used?.srt || [],
+        opi: parsed.used?.opi || []
       },
       history: parsed.history || [],
       daily: parsed.daily || {}
@@ -2487,7 +3176,8 @@ const cycleState = {
   tat: { b: -1, f: false, reset: false },
   ptr: { b: -1, f: false, reset: false },
   topic: { b: -1, f: false, reset: false },
-  srt: { b: -1, f: false, reset: false }
+  srt: { b: -1, f: false, reset: false },
+  opi: { b: -1, f: false, reset: false }
 };
 
 function buildCycleQueue(poolKey, bankLen, count, key) {
@@ -2659,6 +3349,8 @@ function stopActiveTimers() {
   if (tatInterval) { clearInterval(tatInterval); tatInterval = null; releaseWakeLock(); }
   if (topicInterval) { clearInterval(topicInterval); topicInterval = null; releaseWakeLock(); }
   if (srtInterval) { clearInterval(srtInterval); srtInterval = null; releaseWakeLock(); }
+  if (typeof opiInterval !== 'undefined' && opiInterval) { clearInterval(opiInterval); opiInterval = null; releaseWakeLock(); }
+  const opiM = document.getElementById('opiSubmitModal'); if (opiM) opiM.classList.remove('open');
 }
 
 if ('scrollRestoration' in history) {
@@ -2683,6 +3375,7 @@ function renderView(viewName, smoothTop = false) {
   else if (viewName === 'pointer-setup') updatePtrSetupUI();
   else if (viewName === 'topic-setup') updateTopicSetupUI();
   else if (viewName === 'srt-setup') updateSrtSetupUI();
+  else if (viewName === 'opi-setup') updateOpiSetupUI();
   else if (viewName === 'progress') renderProgress();
 
   const target = document.getElementById(`view-${viewName}`);
@@ -2850,12 +3543,14 @@ function updateMenuBadges() {
   const ptrRem = getUnusedIndices('pointer', POINTER_STORIES.length).length;
   const tatRem = getUnusedIndices('tat', TAT_IMAGE_COUNT).length;
   const srtRem = getUnusedIndices('srt', SRT_SITUATIONS.length).length;
+  const opiRem = getUnusedIndices('opi', OPI_QUESTIONS.length).length;
 
   document.getElementById('menuWatRem').textContent = `${watRem} left`;
   document.getElementById('menuSctRem').textContent = `${sctRem} left`;
   document.getElementById('menuPtrRem').textContent = `${ptrRem} left`;
   document.getElementById('menuTatRem').textContent = `${tatRem} left`;
   document.getElementById('menuSrtRem').textContent = `${srtRem} left`;
+  document.getElementById('menuOpiRem').textContent = `${opiRem} left`;
   document.getElementById('menuTotalTests').textContent = `${state.history.length} tests`;
 }
 
@@ -2896,17 +3591,19 @@ function updateHomeUI() {
   const tUrRem = getUnusedIndices('topic_ur', TOPIC_URDU.length).length;
   const srtRem = getUnusedIndices('srt', SRT_SITUATIONS.length).length;
   const tatRem = getUnusedIndices('tat', TAT_IMAGE_COUNT).length;
+  const opiRem = getUnusedIndices('opi', OPI_QUESTIONS.length).length;
 
-  const totalBank = TAT_IMAGE_COUNT + WAT_WORDS.length + SCT_ENGLISH.length + SCT_URDU.length + POINTER_STORIES.length + TOPIC_ENGLISH.length + TOPIC_URDU.length + SRT_SITUATIONS.length;
+  const totalBank = TAT_IMAGE_COUNT + WAT_WORDS.length + SCT_ENGLISH.length + SCT_URDU.length + POINTER_STORIES.length + TOPIC_ENGLISH.length + TOPIC_URDU.length + SRT_SITUATIONS.length + OPI_QUESTIONS.length;
 
   document.getElementById('heroWatCount').textContent = `· ${watRem} left`;
-  document.getElementById('homePoolStatus').textContent = `${totalBank} Items · 6 ISSB Modules`;
+  document.getElementById('homePoolStatus').textContent = `${totalBank} Items · 7 ISSB Modules`;
   document.getElementById('cardWatSub').textContent = `${watRem} of ${WAT_WORDS.length} fresh words left`;
   document.getElementById('cardSctSub').textContent = `Eng: ${enRem} left · Urdu: ${urRem} left`;
   document.getElementById('cardTatSub').textContent = `${tatRem} of ${TAT_IMAGE_COUNT} fresh pictures left`;
   document.getElementById('cardPtrSub').textContent = `${ptrRem} of ${POINTER_STORIES.length} fresh stories left`;
   document.getElementById('cardTopicSub').textContent = `Eng: ${tEnRem} left · Urdu: ${tUrRem} left`;
   document.getElementById('cardSrtSub').textContent = `${srtRem} of ${SRT_SITUATIONS.length} fresh situations left`;
+  document.getElementById('cardOpiSub').textContent = `${opiRem} of ${OPI_QUESTIONS.length} fresh statements left`;
   document.getElementById('cardProgSub').textContent = `${state.history.length} sessions logged`;
   document.getElementById('homeStreakText').textContent = `${calculateStreak()} day streak`;
 }
@@ -3914,6 +4611,7 @@ function resetPool(poolKey) {
   else if (poolKey === 'pointer') updatePtrSetupUI();
   else if (poolKey === 'topic_en' || poolKey === 'topic_ur') updateTopicSetupUI();
   else if (poolKey === 'srt') updateSrtSetupUI();
+  else if (poolKey === 'opi') updateOpiSetupUI();
   updateHomeUI();
 }
 
@@ -3951,6 +4649,7 @@ function getTypeColor(type) {
   if (type === 'POINTER') return '#f472b6';
   if (type === 'TOPIC-EN' || type === 'TOPIC-UR') return '#fb923c';
   if (type === 'SRT') return '#818cf8';
+  if (type === 'OPI') return '#fb7185';
   return '#34d399';
 }
 
@@ -3981,7 +4680,8 @@ function renderProgress() {
     POINTER_STORIES.length +
     TOPIC_ENGLISH.length +
     TOPIC_URDU.length +
-    SRT_SITUATIONS.length;
+    SRT_SITUATIONS.length +
+    OPI_QUESTIONS.length;
   const totalUsed =
     state.used.tat.length +
     state.used.wat.length +
@@ -3990,7 +4690,8 @@ function renderProgress() {
     state.used.pointer.length +
     state.used.topic_en.length +
     state.used.topic_ur.length +
-    state.used.srt.length;
+    state.used.srt.length +
+    state.used.opi.length;
   const bankPct = Math.round((totalUsed / totalBank) * 100);
 
   document.getElementById('statTests').textContent = totalTests;
@@ -3998,7 +4699,7 @@ function renderProgress() {
   document.getElementById('statStreak').textContent = `${calculateStreak()}d`;
   document.getElementById('statBankPct').textContent = `${bankPct}%`;
 
-  let watItems = 0, enItems = 0, urItems = 0, tatItems = 0, ptrItems = 0, topicItems = 0, srtItems = 0;
+  let watItems = 0, enItems = 0, urItems = 0, tatItems = 0, ptrItems = 0, topicItems = 0, srtItems = 0, opiItems = 0;
   state.history.forEach(h => {
     if (h.type === 'WAT') watItems += h.count;
     else if (h.type === 'SCT-EN') enItems += h.count;
@@ -4007,6 +4708,7 @@ function renderProgress() {
     else if (h.type === 'POINTER') ptrItems += h.count;
     else if (h.type === 'TOPIC-EN' || h.type === 'TOPIC-UR') topicItems += h.count;
     else if (h.type === 'SRT') srtItems += h.count;
+    else if (h.type === 'OPI') opiItems += h.count;
   });
 
   if (totalItems > 0) {
@@ -4016,7 +4718,8 @@ function renderProgress() {
     const pA = Math.round((tatItems / totalItems) * 100);
     const pP = Math.round((ptrItems / totalItems) * 100);
     const pT = Math.round((topicItems / totalItems) * 100);
-    const pS = Math.max(0, 100 - pW - pE - pU - pA - pP - pT);
+    const pS = Math.round((srtItems / totalItems) * 100);
+    const pO = Math.max(0, 100 - pW - pE - pU - pA - pP - pT - pS);
 
     document.getElementById('segWat').style.width = `${pW}%`;
     document.getElementById('segEn').style.width = `${pE}%`;
@@ -4025,6 +4728,7 @@ function renderProgress() {
     document.getElementById('segPtr').style.width = `${pP}%`;
     document.getElementById('segTopic').style.width = `${pT}%`;
     document.getElementById('segSrt').style.width = `${pS}%`;
+    document.getElementById('segOpi').style.width = `${pO}%`;
 
     document.getElementById('legWat').textContent = `${pW}%`;
     document.getElementById('legEn').textContent = `${pE}%`;
@@ -4033,14 +4737,16 @@ function renderProgress() {
     document.getElementById('legPtr').textContent = `${pP}%`;
     document.getElementById('legTopic').textContent = `${pT}%`;
     document.getElementById('legSrt').textContent = `${pS}%`;
+    document.getElementById('legOpi').textContent = `${pO}%`;
   } else {
-    document.getElementById('segWat').style.width = '14%';
-    document.getElementById('segEn').style.width = '14%';
-    document.getElementById('segUr').style.width = '14%';
-    document.getElementById('segTat').style.width = '14%';
-    document.getElementById('segPtr').style.width = '14%';
-    document.getElementById('segTopic').style.width = '15%';
-    document.getElementById('segSrt').style.width = '15%';
+    document.getElementById('segWat').style.width = '12.5%';
+    document.getElementById('segEn').style.width = '12.5%';
+    document.getElementById('segUr').style.width = '12.5%';
+    document.getElementById('segTat').style.width = '12.5%';
+    document.getElementById('segPtr').style.width = '12.5%';
+    document.getElementById('segTopic').style.width = '12.5%';
+    document.getElementById('segSrt').style.width = '12.5%';
+    document.getElementById('segOpi').style.width = '12.5%';
 
     document.getElementById('legWat').textContent = '0%';
     document.getElementById('legEn').textContent = '0%';
@@ -4049,6 +4755,7 @@ function renderProgress() {
     document.getElementById('legPtr').textContent = '0%';
     document.getElementById('legTopic').textContent = '0%';
     document.getElementById('legSrt').textContent = '0%';
+    document.getElementById('legOpi').textContent = '0%';
   }
 
   const setCov = (idText, idBar, used, total) => {
@@ -4063,6 +4770,7 @@ function renderProgress() {
   setCov('covTopicEnText', 'covTopicEnBar', state.used.topic_en.length, TOPIC_ENGLISH.length);
   setCov('covTopicUrText', 'covTopicUrBar', state.used.topic_ur.length, TOPIC_URDU.length);
   setCov('covSrtText', 'covSrtBar', state.used.srt.length, SRT_SITUATIONS.length);
+  setCov('covOpiText', 'covOpiBar', state.used.opi.length, OPI_QUESTIONS.length);
 
   const grid = document.getElementById('heatmapGrid');
   const days = 112;
@@ -4378,9 +5086,27 @@ async function saveTatImage(btn) {
   flashTatSave(btn, 'Failed', false);
 }
 
-// Capacitor Android Hardware Back Button Fix
+// Double-Back Exit Toast Helper + Capacitor Android Hardware Back Button Fix
+let lastHomeBackPress = 0;
+let exitToastTimer = null;
+
+function showExitToast() {
+  const toast = document.getElementById('exitToast');
+  if (!toast) return;
+  toast.classList.add('show');
+  clearTimeout(exitToastTimer);
+  exitToastTimer = setTimeout(() => {
+    toast.classList.remove('show');
+  }, 2000);
+}
+
 if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
   window.Capacitor.Plugins.App.addListener('backButton', () => {
+    const opiSubmitModal = document.getElementById('opiSubmitModal');
+    if (opiSubmitModal && opiSubmitModal.classList.contains('open')) {
+      closeOpiSubmitModal();
+      return;
+    }
     const readyModal = document.getElementById('readyModal');
     if (readyModal && readyModal.classList.contains('open')) {
       stopActiveTimers();
@@ -4398,9 +5124,448 @@ if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App
     if (currentView !== 'home' || historyDepth > 0) {
       goBack();
     } else {
-      window.Capacitor.Plugins.App.exitApp();
+      const now = Date.now();
+      if (now - lastHomeBackPress < 2000) {
+        clearTimeout(exitToastTimer);
+        const toast = document.getElementById('exitToast');
+        if (toast) toast.classList.remove('show');
+        window.Capacitor.Plugins.App.exitApp();
+      } else {
+        lastHomeBackPress = now;
+        showExitToast();
+      }
     }
   });
+}
+
+/* =========================================================================
+   OPI (OFFICER PERSONALITY INVENTORY) MODULE — 30 RANDOM MCQS · 10 MIN
+   One question per screen, unseen pool tracking, navigator & trait report
+   ========================================================================= */
+const OPI_COUNT = 30;
+const OPI_DURATION_SEC = 600;
+const OPI_LABELS = ['A', 'B', 'C', 'D', 'E'];
+const OPI_TIPS = [
+  "Build stronger daily routine, punctuality, and rule-following even without supervision.",
+  "Stay completely truthful, own mistakes directly, and avoid shortcuts or excuses.",
+  "Stay calm under pressure, control anger, and treat criticism as a chance to improve.",
+  "Practice active listening, support weaker teammates, and respect group decisions.",
+  "Build decision-making confidence, take initiative when needed, and lead by example.",
+  "Speak clearly and politely, avoid interrupting others, and keep answers direct.",
+  "Stay alert to surroundings, protect confidential details, and follow safety rules strictly.",
+  "Stay open to new methods, learn quickly from feedback, and adapt smoothly.",
+  "Put national duty above personal comfort and stay committed during tough routines.",
+  "Maintain regular physical fitness, proper sleep routine, and healthy daily habits."
+];
+
+let opiQueue = [];
+let opiAnswers = [];
+let opiIndex = 0;
+let opiLeftSec = OPI_DURATION_SEC;
+let opiInterval = null;
+let opiPaused = false;
+let opiIsLastRound = false;
+
+function updateOpiSetupUI() {
+  const unused = getUnusedIndices('opi', OPI_QUESTIONS.length);
+  const rem = unused.length;
+  const info = document.getElementById('opiPoolInfo');
+  const resetBtn = document.getElementById('opiResetBtn');
+  const lastBadge = document.getElementById('opiLastRoundSetup');
+  const startBtn = document.getElementById('opiStartBtn');
+
+  info.textContent = `Fresh statements: ${rem} / ${OPI_QUESTIONS.length}`;
+  resetBtn.style.display = rem < OPI_QUESTIONS.length ? 'inline-block' : 'none';
+
+  if (rem === 0) {
+    lastBadge.textContent = CYCLE_SETUP_LABEL;
+    lastBadge.style.display = 'inline-flex';
+    info.textContent += ' · Pool complete ✓';
+    startBtn.textContent = 'Start New OPI Cycle (30 MCQs) →';
+  } else {
+    const isLast = rem <= OPI_COUNT;
+    lastBadge.textContent = '🔥 Last Round';
+    lastBadge.style.display = isLast ? 'inline-flex' : 'none';
+    startBtn.textContent = isLast ? 'Start Final Batch (30 MCQs) →' : 'Start OPI Test →';
+  }
+}
+
+function startOpiTest(replaceView = false) {
+  if (typeof OPI_QUESTIONS === 'undefined' || !OPI_QUESTIONS.length) return;
+  initAudio();
+
+  const pick = buildCycleQueue('opi', OPI_QUESTIONS.length, OPI_COUNT, 'opi');
+  if (!pick) return;
+
+  opiIsLastRound = pick.isLast;
+  opiQueue = pick.queue;
+  opiAnswers = new Array(opiQueue.length).fill(-1);
+  opiIndex = 0;
+  opiLeftSec = OPI_DURATION_SEC;
+  opiPaused = false;
+
+  navigate('opi-active', { replace: !!replaceView });
+  requestWakeLock();
+
+  const banner = document.getElementById('opiLastBanner');
+  const c = cycleState.opi;
+  if (opiIsLastRound || c.f || c.b >= 0) {
+    document.getElementById('opiLastBannerText').textContent = c.f
+      ? 'New Cycle Started — Pool reset ho kar fresh 30 statements aaye hain.'
+      : 'Final Unseen Batch — Is session ke baad saare 600 statements complete ho jayenge.';
+    banner.classList.add('show');
+  } else {
+    banner.classList.remove('show');
+  }
+
+  const navGrid = document.getElementById('opiNavGrid');
+  navGrid.innerHTML = opiQueue.map((_, i) =>
+    `<button type="button" class="opi-dot" onclick="jumpToOpi(${i})">${i + 1}</button>`
+  ).join('');
+  document.getElementById('opiNavigator').classList.remove('open');
+  document.getElementById('opiNavArrow').textContent = '⌄';
+
+  setOpiPauseIcon(false);
+  document.getElementById('opiTimerBox').classList.remove('alert', 'paused');
+  renderOpiQuestion();
+  updateOpiClock();
+
+  if (opiInterval) clearInterval(opiInterval);
+  opiInterval = setInterval(() => {
+    if (opiPaused) return;
+    opiLeftSec--;
+    updateOpiClock();
+    if (opiLeftSec === 60) playBeep(600, 0.14);
+    if (opiLeftSec <= 0) {
+      clearInterval(opiInterval);
+      opiInterval = null;
+      closeOpiSubmitModal();
+      playFinishChord();
+      submitOpiTest();
+    }
+  }, 1000);
+}
+
+function renderOpiQuestion() {
+  const qIdx = opiQueue[opiIndex];
+  const [stmt, traitIdx] = OPI_QUESTIONS[qIdx];
+  const selected = opiAnswers[opiIndex];
+
+  document.getElementById('opiCounterText').textContent = `Question ${opiIndex + 1} of ${opiQueue.length}`;
+  document.getElementById('opiProgressBar').style.transform = `scaleX(${(opiIndex + 1) / opiQueue.length})`;
+  document.getElementById('opiTraitTag').textContent = OPI_TRAITS[traitIdx] || 'Personality';
+
+  const qEl = document.getElementById('opiQuestionText');
+  qEl.style.animation = 'none';
+  void qEl.offsetWidth;
+  qEl.style.animation = 'popWord 0.1s ease-out';
+  qEl.textContent = stmt;
+
+  const optsEl = document.getElementById('opiOptionsList');
+  optsEl.innerHTML = OPI_OPTIONS.map((opt, oi) => `
+    <button type="button" class="opi-opt-row${selected === oi ? ' selected' : ''}" onclick="selectOpiOption(${oi})">
+      <span class="opi-opt-lbl">${OPI_LABELS[oi]}</span>
+      <span>${opt}</span>
+    </button>
+  `).join('');
+
+  document.getElementById('opiBtnPrev').disabled = opiIndex === 0;
+  const nextBtn = document.getElementById('opiBtnNext');
+  if (opiIndex === opiQueue.length - 1) {
+    nextBtn.textContent = 'Submit Test ✓';
+    nextBtn.onclick = attemptOpiSubmit;
+  } else {
+    nextBtn.textContent = 'Next →';
+    nextBtn.onclick = () => navigateOpi(1);
+  }
+
+  updateOpiNavigatorUI();
+}
+
+function selectOpiOption(optIdx) {
+  opiAnswers[opiIndex] = optIdx;
+  const rows = document.getElementById('opiOptionsList').children;
+  for (let i = 0; i < rows.length; i++) {
+    rows[i].classList.toggle('selected', i === optIdx);
+  }
+  updateOpiNavigatorUI();
+}
+
+function navigateOpi(step) {
+  const next = opiIndex + step;
+  if (next >= 0 && next < opiQueue.length) {
+    opiIndex = next;
+    renderOpiQuestion();
+  }
+}
+
+function jumpToOpi(idx) {
+  if (idx >= 0 && idx < opiQueue.length) {
+    opiIndex = idx;
+    renderOpiQuestion();
+  }
+}
+
+function toggleOpiNavigator() {
+  const nav = document.getElementById('opiNavigator');
+  nav.classList.toggle('open');
+  document.getElementById('opiNavArrow').textContent = nav.classList.contains('open') ? '⌃' : '⌄';
+}
+
+function updateOpiNavigatorUI() {
+  const dots = document.getElementById('opiNavGrid').children;
+  let answered = 0;
+  for (let i = 0; i < opiQueue.length; i++) {
+    const isAns = opiAnswers[i] >= 0;
+    if (isAns) answered++;
+    if (dots[i]) {
+      dots[i].className = 'opi-dot' + (isAns ? ' answered' : '') + (i === opiIndex ? ' current' : '');
+    }
+  }
+  document.getElementById('opiNavSummary').textContent = `☷ Question Navigator (${answered}/${opiQueue.length} answered)`;
+}
+
+function setOpiPauseIcon(paused) {
+  const btn = document.getElementById('opiPauseBtn');
+  btn.innerHTML = paused ? SCT_PLAY_ICON : SCT_PAUSE_ICON;
+  btn.setAttribute('aria-label', paused ? 'Resume' : 'Pause');
+}
+
+function toggleOpiPause() {
+  opiPaused = !opiPaused;
+  setOpiPauseIcon(opiPaused);
+  document.getElementById('opiTimerBox').classList.toggle('paused', opiPaused);
+}
+
+function updateOpiClock() {
+  const left = Math.max(0, opiLeftSec);
+  const m = String(Math.floor(left / 60)).padStart(2, '0');
+  const s = String(left % 60).padStart(2, '0');
+  document.getElementById('opiClockDisplay').textContent = `${m}:${s}`;
+  document.getElementById('opiTimerBox').classList.toggle('alert', left <= 60 && left > 0);
+}
+
+function attemptOpiSubmit() {
+  const attempted = opiAnswers.filter(a => a >= 0).length;
+  const remaining = opiQueue.length - attempted;
+  if (remaining === 0) {
+    playFinishChord();
+    submitOpiTest();
+  } else {
+    document.getElementById('opiModalAttempted').textContent = attempted;
+    document.getElementById('opiModalRemaining').textContent = remaining;
+    document.getElementById('opiSubmitModal').classList.add('open');
+  }
+}
+
+function closeOpiSubmitModal() {
+  const m = document.getElementById('opiSubmitModal');
+  if (m) m.classList.remove('open');
+}
+
+function confirmOpiSubmit() {
+  closeOpiSubmitModal();
+  playFinishChord();
+  submitOpiTest();
+}
+
+function submitOpiTest() {
+  if (opiInterval) { clearInterval(opiInterval); opiInterval = null; }
+  releaseWakeLock();
+
+  const opiCycle = cycleState.opi;
+  let toMark = opiQueue;
+  if (opiCycle.b >= 0) {
+    state.used.opi = [];
+    opiCycle.reset = true;
+    toMark = opiQueue.slice(opiCycle.b);
+  }
+  toMark.forEach(idx => {
+    if (!state.used.opi.includes(idx)) state.used.opi.push(idx);
+  });
+  saveState();
+
+  let earned = 0;
+  const maxPts = opiQueue.length * 2;
+  let exactCnt = 0, closeCnt = 0, weakCnt = 0;
+  const traitStats = {};
+  const reviewRows = [];
+
+  opiQueue.forEach((qIdx, i) => {
+    const [stmt, tIdx, ideal] = OPI_QUESTIONS[qIdx];
+    const sel = opiAnswers[i];
+    let pts = 0;
+    let status = 'bad';
+
+    if (sel === ideal) {
+      pts = 2;
+      exactCnt++;
+      status = 'good';
+    } else if (sel >= 0 && ((ideal >= 3 && sel >= 3) || (ideal <= 1 && sel <= 1))) {
+      pts = 1.5;
+      closeCnt++;
+      status = 'good';
+    } else if (sel === 2) {
+      pts = 0.8;
+      closeCnt++;
+      status = 'warn';
+    } else {
+      pts = 0;
+      weakCnt++;
+      status = 'bad';
+    }
+
+    earned += pts;
+    if (!traitStats[tIdx]) traitStats[tIdx] = { earned: 0, max: 0, count: 0 };
+    traitStats[tIdx].earned += pts;
+    traitStats[tIdx].max += 2;
+    traitStats[tIdx].count++;
+
+    reviewRows.push({
+      num: i + 1,
+      stmt,
+      trait: OPI_TRAITS[tIdx],
+      selectedText: sel >= 0 ? OPI_OPTIONS[sel] : 'Not Answered',
+      idealText: OPI_OPTIONS[ideal],
+      status
+    });
+  });
+
+  const pct = Math.round((earned / maxPts) * 100);
+  const elapsedSec = Math.max(1, OPI_DURATION_SEC - opiLeftSec);
+  const minStr = `${Math.floor(elapsedSec / 60)}m ${elapsedSec % 60}s`;
+
+  logSession('OPI', opiQueue.length, `${pct}% · ${minStr}`);
+
+  renderOpiResult(pct, exactCnt, closeCnt, weakCnt, minStr, traitStats, reviewRows);
+  navigate('opi-result', { replace: true });
+}
+
+function renderOpiResult(pct, exactCnt, closeCnt, weakCnt, minStr, traitStats, reviewRows) {
+  const ring = document.getElementById('opiScoreRing');
+  const circ = 2 * Math.PI * 58;
+  const ringColor = pct >= 80 ? '#34d399' : pct >= 60 ? '#fbbf24' : '#f87171';
+  ring.style.stroke = ringColor;
+  ring.style.strokeDasharray = circ;
+  ring.style.strokeDashoffset = circ * (1 - pct / 100);
+
+  document.getElementById('opiScorePct').textContent = `${pct}%`;
+  document.getElementById('opiScorePct').style.color = ringColor;
+  document.getElementById('opiStatExact').textContent = exactCnt;
+  document.getElementById('opiStatClose').textContent = closeCnt;
+  document.getElementById('opiStatWeak').textContent = weakCnt;
+  document.getElementById('opiStatTime').textContent = minStr.split(' ')[0];
+
+  const badge = document.getElementById('opiVerdictBadge');
+  const desc = document.getElementById('opiVerdictDesc');
+  if (pct >= 85) {
+    badge.textContent = '⭐ Strong Officer Profile';
+    badge.style.background = 'rgba(52, 211, 153, 0.16)';
+    badge.style.color = '#34d399';
+    desc.textContent = 'Aapke responses disciplined, honest aur emotionally stable officer mindset show karte hain.';
+  } else if (pct >= 70) {
+    badge.textContent = '✅ Good Officer Potential';
+    badge.style.background = 'rgba(56, 189, 248, 0.16)';
+    badge.style.color = '#38bdf8';
+    desc.textContent = 'Overall personality balanced hai. Neeche diye gaye weak traits par focus karne se profile aur strong hogi.';
+  } else if (pct >= 50) {
+    badge.textContent = '⚡ Developing Profile';
+    badge.style.background = 'rgba(251, 191, 36, 0.16)';
+    badge.style.color = '#fbbf24';
+    desc.textContent = 'Kuch traits mein hesitation ya inconsistency show ho rahi hai. Neeche improvement areas par kaam karein.';
+  } else {
+    badge.textContent = '🎯 Needs Focused Improvement';
+    badge.style.background = 'rgba(248, 113, 113, 0.16)';
+    badge.style.color = '#f87171';
+    desc.textContent = 'Negative statements ko dhyan se parhein aur responsible, positive mindset ke saath dobara practice karein.';
+  }
+
+  const c = cycleState.opi;
+  const poolNotice = document.getElementById('opiPoolCompleteNotice');
+  poolNotice.classList.toggle('show', !!(c.reset || getUnusedIndices('opi', OPI_QUESTIONS.length).length === 0));
+
+  const traitsArr = Object.keys(traitStats).map(k => {
+    const idx = Number(k);
+    const s = traitStats[idx];
+    const tPct = Math.round((s.earned / s.max) * 100);
+    return { idx, name: OPI_TRAITS[idx], pct: tPct, count: s.count };
+  }).sort((a, b) => a.pct - b.pct);
+
+  const strongTraits = traitsArr.filter(t => t.pct >= 75).sort((a, b) => b.pct - a.pct);
+  const strengthsCard = document.getElementById('opiStrengthsCard');
+  const strengthsEl = document.getElementById('opiStrengthsList');
+  if (strongTraits.length > 0) {
+    strengthsCard.style.display = 'block';
+    strengthsEl.innerHTML = strongTraits.map(t =>
+      `<span class="opi-chip">✓ ${t.name} (${t.pct}%)</span>`
+    ).join('');
+  } else {
+    strengthsCard.style.display = 'none';
+  }
+
+  const improveEl = document.getElementById('opiImproveList');
+  const weakTraits = traitsArr.filter(t => t.pct < 75);
+  if (weakTraits.length === 0) {
+    document.getElementById('opiImproveTitle').textContent = 'Polish & Consistency';
+    improveEl.innerHTML = `
+      <div class="opi-improve-item good">
+        <div class="opi-improve-head">
+          <span style="color:var(--accent)">All Tested Traits Strong ✓</span>
+          <span style="color:var(--accent)">${pct}%</span>
+        </div>
+        <div class="opi-improve-tip">Har tested trait mein 75%+ alignment aayi hai. Real OPI me bhi isi consistency se answer dein.</div>
+      </div>
+    `;
+  } else {
+    document.getElementById('opiImproveTitle').textContent = `What to Improve (${weakTraits.length})`;
+    improveEl.innerHTML = weakTraits.map(t => {
+      const cls = t.pct < 55 ? '' : ' mid';
+      const col = t.pct < 55 ? 'var(--danger)' : 'var(--warn)';
+      return `
+        <div class="opi-improve-item${cls}">
+          <div class="opi-improve-head">
+            <span>${t.name}</span>
+            <span style="color:${col}">${t.pct}%</span>
+          </div>
+          <div class="opi-improve-tip">${OPI_TIPS[t.idx]}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  document.getElementById('opiTraitBars').innerHTML = traitsArr.map(t => {
+    const barCol = t.pct >= 75 ? '#34d399' : t.pct >= 55 ? '#fbbf24' : '#f87171';
+    return `
+      <div class="pool-item">
+        <div class="pool-head">
+          <span>${t.name} <span style="color:var(--muted);font-size:0.74rem">(${t.count} Qs)</span></span>
+          <span style="color:${barCol};font-weight:700">${t.pct}%</span>
+        </div>
+        <div class="mini-track"><div class="mini-fill" style="background:${barCol};width:${t.pct}%"></div></div>
+      </div>
+    `;
+  }).join('');
+
+  const reviewEl = document.getElementById('opiReviewList');
+  reviewEl.style.display = 'none';
+  document.getElementById('opiReviewToggleBtn').textContent = `Show All ${reviewRows.length}`;
+  reviewEl.innerHTML = reviewRows.map(r => `
+    <div class="opi-review-item ${r.status === 'warn' ? 'warn' : r.status === 'bad' ? 'bad' : ''}">
+      <div style="font-weight:700;color:var(--text)">${r.num}. ${r.stmt}</div>
+      <div class="opi-review-meta">
+        <span>Your answer: <strong style="color:${r.status === 'good' ? 'var(--accent)' : r.status === 'warn' ? 'var(--warn)' : 'var(--danger)'}">${r.selectedText}</strong></span>
+        <span>Balanced: <strong style="color:var(--accent)">${r.idealText}</strong></span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleOpiReview() {
+  const el = document.getElementById('opiReviewList');
+  const btn = document.getElementById('opiReviewToggleBtn');
+  const open = el.style.display === 'none';
+  el.style.display = open ? 'block' : 'none';
+  btn.textContent = open ? 'Hide Review' : `Show All ${opiQueue.length}`;
 }
 
 // Init
