@@ -1995,6 +1995,57 @@
     transform: translateX(-50%) translateY(0);
     transition-delay: 0s;
   }
+
+  /* ===== Backup & Restore (Export / Import Progress) ===== */
+  .backup-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .backup-btn {
+    padding: 12px 14px;
+    border-radius: var(--radius-pill);
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text);
+    transition: transform 0.16s var(--ease-out), border-color 0.2s, background 0.2s;
+  }
+
+  .backup-btn:active { transform: scale(0.96); }
+
+  .backup-btn.export {
+    border-color: rgba(52, 211, 153, 0.38);
+    background: rgba(52, 211, 153, 0.1);
+    color: var(--accent);
+  }
+
+  .backup-btn.import {
+    border-color: rgba(56, 189, 248, 0.38);
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--secondary);
+  }
+
+  .backup-status {
+    margin-top: 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-align: center;
+    min-height: 18px;
+    display: none;
+  }
+
+  .backup-status.show { display: block; }
+  .backup-status.ok { color: var(--accent); }
+  .backup-status.err { color: var(--danger); }
 </style>
 </head>
 <body>
@@ -2183,7 +2234,7 @@
             </div>
             <div>
               <div class="tile-title">OPI Test Personality</div>
-              <div class="tile-sub" id="cardOpiSub">10 min · 30 random MCQs · 600 statements</div>
+              <div class="tile-sub" id="cardOpiSub">5 min · 20 random MCQs · 600 statements</div>
             </div>
           </div>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8b98a5" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
@@ -2680,8 +2731,8 @@
       <p class="section-sub">Officer Personality Inventory practice — evaluates consistency, discipline, honesty, stress control, teamwork, and leadership.</p>
 
       <div class="opi-info-grid">
-        <div class="opi-info-box"><strong>30</strong><span>Random MCQs</span></div>
-        <div class="opi-info-box"><strong>10:00</strong><span>Time Limit</span></div>
+        <div class="opi-info-box"><strong>20</strong><span>Random MCQs</span></div>
+        <div class="opi-info-box"><strong>05:00</strong><span>Time Limit</span></div>
         <div class="opi-info-box"><strong>5-Point</strong><span>Agree Scale</span></div>
         <div class="opi-info-box"><strong>Instant</strong><span>Trait Report</span></div>
       </div>
@@ -2710,12 +2761,12 @@
       </div>
 
       <div class="opi-top-row">
-        <span class="opi-counter" id="opiCounterText">Question 1 of 30</span>
+        <span class="opi-counter" id="opiCounterText">Question 1 of 20</span>
         <div style="display:flex;align-items:center;gap:6px">
           <button class="pill-ghost" style="width:32px;height:32px" id="opiPauseBtn" onclick="toggleOpiPause()" aria-label="Pause"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.3"/><rect x="14" y="5" width="4" height="14" rx="1.3"/></svg></button>
           <div class="opi-timer-pill" id="opiTimerBox">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            <span id="opiClockDisplay">10:00</span>
+            <span id="opiClockDisplay">05:00</span>
           </div>
         </div>
       </div>
@@ -2740,7 +2791,7 @@
 
       <div class="opi-navigator" id="opiNavigator">
         <button type="button" class="opi-nav-toggle" onclick="toggleOpiNavigator()">
-          <span id="opiNavSummary">☷ Question Navigator (0/30 answered)</span>
+          <span id="opiNavSummary">☷ Question Navigator (0/20 answered)</span>
           <span id="opiNavArrow">⌄</span>
         </button>
         <div class="opi-nav-grid" id="opiNavGrid"></div>
@@ -2811,13 +2862,13 @@
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center">
         <strong style="font-size:0.92rem">Review Answers</strong>
-        <button class="small-btn" id="opiReviewToggleBtn" onclick="toggleOpiReview()">Show All 30</button>
+        <button class="small-btn" id="opiReviewToggleBtn" onclick="toggleOpiReview()">Show All 20</button>
       </div>
       <div id="opiReviewList" style="display:none;margin-top:12px"></div>
     </div>
 
     <div class="btn-stack" style="margin-top:14px">
-      <button class="btn-primary" style="background:#fb7185;color:#1f050b" onclick="startOpiTest(true)">Start New OPI Test (30 New MCQs)</button>
+      <button class="btn-primary" style="background:#fb7185;color:#1f050b" onclick="startOpiTest(true)">Start New OPI Test (20 New MCQs)</button>
       <button class="btn-secondary" onclick="navigate('progress', { replace: true })">View Full Progress</button>
       <button class="btn-secondary" onclick="goHome()">Back to Home</button>
     </div>
@@ -2971,6 +3022,24 @@
       <div id="historyList"></div>
       <button class="btn-secondary history-more" id="historyMoreBtn" style="display:none" onclick="toggleHistory()"></button>
     </div>
+
+    <!-- Backup & Restore -->
+    <div class="card">
+      <strong style="font-size:0.95rem;display:block;margin-bottom:4px">Backup & Restore</strong>
+      <p style="font-size:0.78rem;color:var(--muted);line-height:1.45">Export your progress to a .json file or import a saved backup anytime.</p>
+      <div class="backup-actions">
+        <button type="button" class="backup-btn export" onclick="exportProgress()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export
+        </button>
+        <button type="button" class="backup-btn import" onclick="triggerImportProgress()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Import
+        </button>
+      </div>
+      <input type="file" id="importFileInput" style="display:none" onchange="handleImportFile(event)">
+      <div id="backupStatus" class="backup-status"></div>
+    </div>
   </section>
 </div>
 
@@ -3012,7 +3081,7 @@
 </div>
 
 <!-- Double-Back Exit Toast -->
-<div id="exitToast" class="exit-toast" role="status" aria-live="polite">Press back again to exit</div>
+<div id="exitToast" class="exit-toast" role="status" aria-live="polite">Click again to exit</div>
 
 <!-- Completion Summary Modal -->
 <div class="modal-backdrop" id="summaryModal">
@@ -3361,29 +3430,35 @@ let activeViewEl = document.getElementById('view-home');
 
 function renderView(viewName, smoothTop = false) {
   stopActiveTimers();
-  document.getElementById('summaryModal').classList.remove('open');
+  const sumModal = document.getElementById('summaryModal');
+  if (sumModal) sumModal.classList.remove('open');
 
   if (activeViewEl) activeViewEl.classList.remove('active');
   if (!smoothTop && window.scrollY !== 0) {
     window.scrollTo(0, 0);
   }
 
-  if (viewName === 'home') updateHomeUI();
-  else if (viewName === 'wat-setup') updateWatSetupUI();
-  else if (viewName === 'sct-setup') updateSctSetupUI();
-  else if (viewName === 'tat-setup') updateTatSetupUI();
-  else if (viewName === 'pointer-setup') updatePtrSetupUI();
-  else if (viewName === 'topic-setup') updateTopicSetupUI();
-  else if (viewName === 'srt-setup') updateSrtSetupUI();
-  else if (viewName === 'opi-setup') updateOpiSetupUI();
-  else if (viewName === 'progress') renderProgress();
-
   const target = document.getElementById(`view-${viewName}`);
   if (target) {
     target.classList.add('active');
     activeViewEl = target;
   }
+  if (viewName !== 'home') lastHomeBackPress = 0;
   currentView = viewName;
+
+  try {
+    if (viewName === 'home') updateHomeUI();
+    else if (viewName === 'wat-setup') updateWatSetupUI();
+    else if (viewName === 'sct-setup') updateSctSetupUI();
+    else if (viewName === 'tat-setup') updateTatSetupUI();
+    else if (viewName === 'pointer-setup') updatePtrSetupUI();
+    else if (viewName === 'topic-setup') updateTopicSetupUI();
+    else if (viewName === 'srt-setup') updateSrtSetupUI();
+    else if (viewName === 'opi-setup') updateOpiSetupUI();
+    else if (viewName === 'progress') renderProgress();
+  } catch (e) {
+    console.error('View render error:', e);
+  }
 
   if (smoothTop && window.scrollY !== 0) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -3543,7 +3618,8 @@ function updateMenuBadges() {
   const ptrRem = getUnusedIndices('pointer', POINTER_STORIES.length).length;
   const tatRem = getUnusedIndices('tat', TAT_IMAGE_COUNT).length;
   const srtRem = getUnusedIndices('srt', SRT_SITUATIONS.length).length;
-  const opiRem = getUnusedIndices('opi', OPI_QUESTIONS.length).length;
+  const opiLen = (typeof OPI_QUESTIONS !== 'undefined' && Array.isArray(OPI_QUESTIONS)) ? OPI_QUESTIONS.length : 0;
+  const opiRem = getUnusedIndices('opi', opiLen).length;
 
   document.getElementById('menuWatRem').textContent = `${watRem} left`;
   document.getElementById('menuSctRem').textContent = `${sctRem} left`;
@@ -3591,9 +3667,10 @@ function updateHomeUI() {
   const tUrRem = getUnusedIndices('topic_ur', TOPIC_URDU.length).length;
   const srtRem = getUnusedIndices('srt', SRT_SITUATIONS.length).length;
   const tatRem = getUnusedIndices('tat', TAT_IMAGE_COUNT).length;
-  const opiRem = getUnusedIndices('opi', OPI_QUESTIONS.length).length;
+  const opiLen = (typeof OPI_QUESTIONS !== 'undefined' && Array.isArray(OPI_QUESTIONS)) ? OPI_QUESTIONS.length : 0;
+  const opiRem = getUnusedIndices('opi', opiLen).length;
 
-  const totalBank = TAT_IMAGE_COUNT + WAT_WORDS.length + SCT_ENGLISH.length + SCT_URDU.length + POINTER_STORIES.length + TOPIC_ENGLISH.length + TOPIC_URDU.length + SRT_SITUATIONS.length + OPI_QUESTIONS.length;
+  const totalBank = TAT_IMAGE_COUNT + WAT_WORDS.length + SCT_ENGLISH.length + SCT_URDU.length + POINTER_STORIES.length + TOPIC_ENGLISH.length + TOPIC_URDU.length + SRT_SITUATIONS.length + opiLen;
 
   document.getElementById('heroWatCount').textContent = `· ${watRem} left`;
   document.getElementById('homePoolStatus').textContent = `${totalBank} Items · 7 ISSB Modules`;
@@ -3603,7 +3680,7 @@ function updateHomeUI() {
   document.getElementById('cardPtrSub').textContent = `${ptrRem} of ${POINTER_STORIES.length} fresh stories left`;
   document.getElementById('cardTopicSub').textContent = `Eng: ${tEnRem} left · Urdu: ${tUrRem} left`;
   document.getElementById('cardSrtSub').textContent = `${srtRem} of ${SRT_SITUATIONS.length} fresh situations left`;
-  document.getElementById('cardOpiSub').textContent = `${opiRem} of ${OPI_QUESTIONS.length} fresh statements left`;
+  document.getElementById('cardOpiSub').textContent = `5 min · 20 MCQs · ${opiRem} of ${opiLen} fresh left`;
   document.getElementById('cardProgSub').textContent = `${state.history.length} sessions logged`;
   document.getElementById('homeStreakText').textContent = `${calculateStreak()} day streak`;
 }
@@ -4657,6 +4734,8 @@ let progressVersion = 0;
 let lastRenderedProgressVersion = -1;
 let lastProgressDay = '';
 let heatmapCells = null;
+const HISTORY_PREVIEW = 5;
+let historyExpanded = false;
 
 function renderProgress() {
   const today = todayKey();
@@ -4681,7 +4760,7 @@ function renderProgress() {
     TOPIC_ENGLISH.length +
     TOPIC_URDU.length +
     SRT_SITUATIONS.length +
-    OPI_QUESTIONS.length;
+    ((typeof OPI_QUESTIONS !== 'undefined' && Array.isArray(OPI_QUESTIONS)) ? OPI_QUESTIONS.length : 0);
   const totalUsed =
     state.used.tat.length +
     state.used.wat.length +
@@ -4692,7 +4771,7 @@ function renderProgress() {
     state.used.topic_ur.length +
     state.used.srt.length +
     state.used.opi.length;
-  const bankPct = Math.round((totalUsed / totalBank) * 100);
+  const bankPct = totalBank > 0 ? Math.round((totalUsed / totalBank) * 100) : 0;
 
   document.getElementById('statTests').textContent = totalTests;
   document.getElementById('statItems').textContent = totalItems;
@@ -4760,7 +4839,7 @@ function renderProgress() {
 
   const setCov = (idText, idBar, used, total) => {
     document.getElementById(idText).textContent = `${used} / ${total}`;
-    document.getElementById(idBar).style.width = `${Math.round((used / total) * 100)}%`;
+    document.getElementById(idBar).style.width = `${total > 0 ? Math.round((used / total) * 100) : 0}%`;
   };
   setCov('covWatText', 'covWatBar', state.used.wat.length, WAT_WORDS.length);
   setCov('covEnText', 'covEnBar', state.used.sct_en.length, SCT_ENGLISH.length);
@@ -4770,7 +4849,7 @@ function renderProgress() {
   setCov('covTopicEnText', 'covTopicEnBar', state.used.topic_en.length, TOPIC_ENGLISH.length);
   setCov('covTopicUrText', 'covTopicUrBar', state.used.topic_ur.length, TOPIC_URDU.length);
   setCov('covSrtText', 'covSrtBar', state.used.srt.length, SRT_SITUATIONS.length);
-  setCov('covOpiText', 'covOpiBar', state.used.opi.length, OPI_QUESTIONS.length);
+  setCov('covOpiText', 'covOpiBar', (state.used.opi || []).length, (typeof OPI_QUESTIONS !== 'undefined' && Array.isArray(OPI_QUESTIONS)) ? OPI_QUESTIONS.length : 0);
 
   const grid = document.getElementById('heatmapGrid');
   const days = 112;
@@ -4805,9 +4884,6 @@ function renderProgress() {
   historyExpanded = false;
   renderHistory();
 }
-
-const HISTORY_PREVIEW = 5;
-let historyExpanded = false;
 
 function renderHistory() {
   const histEl = document.getElementById('historyList');
@@ -5121,7 +5197,7 @@ if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App
       closeMenu();
       return;
     }
-    if (currentView !== 'home' || historyDepth > 0) {
+    if (currentView !== 'home') {
       goBack();
     } else {
       const now = Date.now();
@@ -5142,8 +5218,8 @@ if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App
    OPI (OFFICER PERSONALITY INVENTORY) MODULE — 30 RANDOM MCQS · 10 MIN
    One question per screen, unseen pool tracking, navigator & trait report
    ========================================================================= */
-const OPI_COUNT = 30;
-const OPI_DURATION_SEC = 600;
+const OPI_COUNT = 20;
+const OPI_DURATION_SEC = 300;
 const OPI_LABELS = ['A', 'B', 'C', 'D', 'E'];
 const OPI_TIPS = [
   "Build stronger daily routine, punctuality, and rule-following even without supervision.",
@@ -5181,12 +5257,12 @@ function updateOpiSetupUI() {
     lastBadge.textContent = CYCLE_SETUP_LABEL;
     lastBadge.style.display = 'inline-flex';
     info.textContent += ' · Pool complete ✓';
-    startBtn.textContent = 'Start New OPI Cycle (30 MCQs) →';
+    startBtn.textContent = 'Start New OPI Cycle (20 MCQs) →';
   } else {
     const isLast = rem <= OPI_COUNT;
     lastBadge.textContent = '🔥 Last Round';
     lastBadge.style.display = isLast ? 'inline-flex' : 'none';
-    startBtn.textContent = isLast ? 'Start Final Batch (30 MCQs) →' : 'Start OPI Test →';
+    startBtn.textContent = isLast ? 'Start Final Batch (20 MCQs) →' : 'Start OPI Test →';
   }
 }
 
@@ -5211,7 +5287,7 @@ function startOpiTest(replaceView = false) {
   const c = cycleState.opi;
   if (opiIsLastRound || c.f || c.b >= 0) {
     document.getElementById('opiLastBannerText').textContent = c.f
-      ? 'New Cycle Started — Pool reset ho kar fresh 30 statements aaye hain.'
+      ? 'New Cycle Started — Pool reset ho kar fresh 20 statements aaye hain.'
       : 'Final Unseen Batch — Is session ke baad saare 600 statements complete ho jayenge.';
     banner.classList.add('show');
   } else {
@@ -5566,6 +5642,153 @@ function toggleOpiReview() {
   const open = el.style.display === 'none';
   el.style.display = open ? 'block' : 'none';
   btn.textContent = open ? 'Hide Review' : `Show All ${opiQueue.length}`;
+}
+
+/* =========================================================================
+   BACKUP & RESTORE (EXPORT / IMPORT .JSON PROGRESS)
+   ========================================================================= */
+let backupStatusTimer = null;
+
+function showBackupStatus(msg, ok = true) {
+  const el = document.getElementById('backupStatus');
+  if (!el) return;
+  el.textContent = msg;
+  el.className = 'backup-status show ' + (ok ? 'ok' : 'err');
+  clearTimeout(backupStatusTimer);
+  backupStatusTimer = setTimeout(() => {
+    el.classList.remove('show');
+  }, 3500);
+}
+
+async function exportProgress() {
+  const payload = {
+    app: 'ISSB Forge',
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    data: state
+  };
+  const jsonStr = JSON.stringify(payload, null, 2);
+  const fileName = `issb-forge-backup-${todayKey()}.json`;
+  const isNative = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+
+  // 1) Capacitor Native APK: save directly to Documents/ or Download/, fallback to Share
+  if (isNative && window.Capacitor.Plugins) {
+    const { Filesystem, Share } = window.Capacitor.Plugins;
+    if (Filesystem) {
+      try {
+        await Filesystem.writeFile({
+          path: fileName,
+          data: jsonStr,
+          directory: 'DOCUMENTS',
+          encoding: 'utf8'
+        });
+        showBackupStatus(`Saved to Documents/${fileName} ✓`, true);
+        return;
+      } catch (e) {}
+      try {
+        await Filesystem.writeFile({
+          path: `Download/${fileName}`,
+          data: jsonStr,
+          directory: 'EXTERNAL_STORAGE',
+          encoding: 'utf8',
+          recursive: true
+        });
+        showBackupStatus(`Saved to Download/${fileName} ✓`, true);
+        return;
+      } catch (e) {}
+    }
+    if (Filesystem && Share) {
+      try {
+        const saved = await Filesystem.writeFile({
+          path: fileName,
+          data: jsonStr,
+          directory: 'CACHE',
+          encoding: 'utf8'
+        });
+        await Share.share({
+          title: 'ISSB Forge Backup',
+          url: saved.uri,
+          dialogTitle: 'Save Progress Backup'
+        });
+        showBackupStatus('Backup ready to save ✓', true);
+        return;
+      } catch (e) {
+        if (e && String(e.message || e).toLowerCase().includes('cancel')) return;
+      }
+    }
+  }
+
+  // 2) Standard Browser Download
+  try {
+    const blob = new Blob([jsonStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2500);
+    showBackupStatus(`Exported ${fileName} ✓`, true);
+    return;
+  } catch (e) {}
+
+  // 3) Clipboard fallback
+  copyTextToClipboard(jsonStr)
+    .then(() => showBackupStatus('Backup copied to clipboard ✓', true))
+    .catch(() => showBackupStatus('Export failed. Try again.', false));
+}
+
+function triggerImportProgress() {
+  const input = document.getElementById('importFileInput');
+  if (!input) return;
+  input.value = '';
+  input.click();
+}
+
+function handleImportFile(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(String(reader.result || ''));
+      const incoming = parsed && parsed.data ? parsed.data : parsed;
+
+      if (!incoming || typeof incoming !== 'object' || (!incoming.used && !incoming.history && !incoming.daily)) {
+        showBackupStatus('Invalid backup file. Select a valid .json backup.', false);
+        return;
+      }
+
+      if (!confirm('Current progress ko is backup se replace karna hai?')) return;
+
+      state = {
+        used: {
+          wat: Array.isArray(incoming.used?.wat) ? incoming.used.wat : [],
+          sct_en: Array.isArray(incoming.used?.sct_en) ? incoming.used.sct_en : [],
+          sct_ur: Array.isArray(incoming.used?.sct_ur) ? incoming.used.sct_ur : [],
+          tat: Array.isArray(incoming.used?.tat) ? incoming.used.tat : [],
+          pointer: Array.isArray(incoming.used?.pointer) ? incoming.used.pointer : [],
+          topic_en: Array.isArray(incoming.used?.topic_en) ? incoming.used.topic_en : [],
+          topic_ur: Array.isArray(incoming.used?.topic_ur) ? incoming.used.topic_ur : [],
+          srt: Array.isArray(incoming.used?.srt) ? incoming.used.srt : [],
+          opi: Array.isArray(incoming.used?.opi) ? incoming.used.opi : []
+        },
+        history: Array.isArray(incoming.history) ? incoming.history : [],
+        daily: (incoming.daily && typeof incoming.daily === 'object') ? incoming.daily : {}
+      };
+
+      saveState();
+      renderProgress();
+      updateHomeUI();
+      showBackupStatus('Progress restored successfully ✓', true);
+    } catch (e) {
+      showBackupStatus('Invalid JSON file. Could not restore.', false);
+    }
+  };
+  reader.onerror = () => showBackupStatus('Failed to read file.', false);
+  reader.readAsText(file);
 }
 
 // Init
